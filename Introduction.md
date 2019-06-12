@@ -1,6 +1,36 @@
+## Before you start
+
+You will need to download the GitHub repository to your computer and unzip it to a location where you can edit the resulting files.
+
+The folder structure at the moment looks like this (*italics* denotes a folder):
+* *common*
+	* *lib*
+		* *ol-mapbox-style*
+			* LICENSE
+			* olms.js
+		* jquery-3.4.1.min.js
+		* jquery-ui.min.js
+		* ol.js
+		* proj4.js
+	* *styles*
+		* ol.css
+		* reset.css
+	* main.css
+	* main.js
+* README.md
+* complete.html
+* template.html
+* vts.html
+* wfs_display.html
+* wmts.html
+
+The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop.
+
+## General guidance
+
 This guide will make extensive use of code snippets and the `template.html` file found in the main directory.
 
-You can either edit the `template.html` file itself when following this workshop or make a copy of it in the same directory and work with this. We will simply refer to your "working" file in the guide.
+While you can edit the `template.html` file directly for the workshop we would recommend making a copy and using this instead, keeping the original template file clean for another run through. Either way we are going to refer to your "working" file throughout the guide.
 
 If at any point you want to start from the beginning simply re-download the GitHub repository again and start from scratch.
 
