@@ -89,3 +89,7 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 	* main.js file not saved after adding the key
 	* Datahub Project does not contain the WMTS API
 * Hit F12 and take a look at the developer console for more hints - most are very obvious
+
+<p align="center">
+< [[Datahub registration]] | [[Overlaying data]] >
+</p>
