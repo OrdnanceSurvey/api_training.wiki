@@ -8,4 +8,6 @@ Replace the word PLACEHOLDER in the following section in the file with your API 
 		"datahub": "PLACEHOLDER",
 ```
 
-< [Home](https://github.com/OrdnanceSurvey/DOMM_workshop_180619/wiki) | [[Datahub registration|Datahub-registration]] >
+<p align="center">
+< [[Home]] | [[Datahub registration]] >
+</p>
