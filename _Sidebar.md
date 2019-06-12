@@ -1,4 +1,6 @@
-# Table of contents
+[Home](https://github.com/OrdnanceSurvey/DOMM_workshop_180619/wiki)
+
+# Workshop
 
 [Introduction](https://github.com/OrdnanceSurvey/DOMM_workshop_180619/wiki/Introduction)
 
