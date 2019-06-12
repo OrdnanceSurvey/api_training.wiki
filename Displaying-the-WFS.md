@@ -1,12 +1,11 @@
-While a WFS can be used to display data in a web map it is rather slow and inefficient at doing so, hence the emergence of Vector Tiles.
-
-Nevertheless, we are going to show you how it can be achieved and integrate it further by allowing you to query the layer.
+While a WFS can be used to display data in a web map it is not designed to provide large amounts of Vector data for display purposes. This part of the demo will show you how to display the WFS data and integrate it further by allowing you to query layers.
 
 1. First we need to create a loading function for the WFS, since we limit ours to 100 features per call and the loading function needs to know that we want to carry on loading more features until none are left to load.
 
-	**CAUTION**: This function will loop until all features are loaded. The function effectively removes the "sanity check" limit of features loaded and can cause you to burn through your premium data allowance in a matter of seconds.
+	Add the following code below the definitions at the top which include the `var wmtsResolutions` etc.
 
-	Add the following code below the definitions at the top which include the `var wmtsResolutions` etc:
+	**CAUTION**: This function will continue making requests to the WFS until all features are loaded. This effectively removes the "sanity check" limit of 100 features per request.
+
 	```javascript
 	var loader = function(url, features, index, count, rcount) {
 		var xhr = new XMLHttpRequest();
@@ -119,9 +118,9 @@ We use the format of GeoJSON as opposed to the native WFS. The WFS format defaul
 		loader(url, wfsSource, index, count, rcount);
 	},
 ```
-Most of this section defines the URL we want our loader to use. This could be built more efficiently and most of the parameters could again come from an automated Capabilities reader.
+Most of this section defines the URL we want our loader to use. As before, these parameters can also be loaded by processing the service information. An example of this can be found in our [OS Data Hub Demo](https://github.com/OrdnanceSurvey/OS-Data-Hub-API-Demos) GitHub repository.
 
-The loader is also instructed to clear the layer on each redraw, as otherwise we would load the same features over and over with each request. This can also be mitigated with a more complex loader function.
+The loader is also instructed to clear the layer on each redraw, as otherwise we would load the same features over and over with each request.
 
 Notably for us we have to define `outputFormat=GEOJSON` due to the format our source is expecting and `typeNames=TopographicArea`, since this defines the returned features.
 
@@ -156,7 +155,7 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 	`style` defines the style for all features in the layer. While we can use more intelligent styling, since we have requested a particular feature (`Buildings`) we only need to define a simple style for these. In this case we are opting for a blue translucent background (`rgba(0,255,255,0.2)` - 0.2 defines the opacity of the colour) and a solid red outline.
 
-	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at "stupid" scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes.
+	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at inefficient scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes.
 
 4. Finally we need to make sure our `var map` section now looks like this:
 
