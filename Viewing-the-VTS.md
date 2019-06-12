@@ -1,11 +1,11 @@
-Vector Tile Services are relatively new "kids on the block" compared to the more traditional OGC W*S services. As a result the technology is still not fully understood by some providers and the benefits are not completely clear to end users.
+Vector Tile Services are relatively new to the market compared to the more traditional OGC Web Services (e.g. WMS, WFS, WMTS).
 
 In short:
-* VTS typically renders more quickly than WFS due to optimised data delivery methods and lack of server side processing
+* VTS typically renders quicker than WFS due to optimised data delivery methods and lack of server side processing
 * VTS in terms of usability is very similar to client-side rendered and queried WFS
 * VTS will always load all of the features at the requested resolution/zoom level
 * VTS does not support server-side filtering, all filtering is achieved by the client
-* VTS can be styled quite easily (compared to WFS styling) to user needs
+* VTS can be styled quite easily to user needs
 
 1. Before we can use the VTS we need to add another library to the list of loaded libraries. In the list we described earlier add the following line between the proj4js and the main.js entries:
 
@@ -29,7 +29,7 @@ In short:
 
 	For most Vector Tile Services, standard stylesheets are supplied by the service provider. The following code (inserted after the previous snippet) loads one of the stylesheets into the client ready for use.
 	
-	*Please note: We are using an inefficient and outdated loading method here, though it works and is one of the easiest to understand if you are not familiar with loading of external resources in javascript.*
+	*Please note: We are using an inefficient and outdated loading method here. However, it works for our purpose and is one of the easiest to understand if you are not familiar with loading of external resources in javascript.*
 
 	```javascript
 	xmlhttp=new XMLHttpRequest();
@@ -66,7 +66,7 @@ In short:
 		source: vtssource
 	});
 	```
-	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unnecessary amounts of information and while we zoom in we don't get information at the Premium levels which currently don't exist in the VTS. The resolution values relate to the source.
+	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unnecessary amounts of information and while we zoom in we don't get information at the Premium levels which currently haven't been included in the VTS. The resolution values relate to the source.
 
 6. Add the VTS layer to your map by making sure the `layers` section in the `var map` definition looks like this (again, watch the commas):
 	```javascript
@@ -216,7 +216,7 @@ In short:
 
 9. Save the working file and reload the browser and you will now see the VTS loading similar to the WMTS on top of the existing layers. The difference here is that the VTS data is vector data and not a flat image. As a result we can manipulate the style to suit our needs and even remove elements that we don't want or need.
 
-10. We have one small item of housekeeping to carry out to fix a known issue with our styles and the ol-mapbox-style "processor". Insert the following after the layer definition of the VTS you inserted earlier:
+10. We have one small item of housekeeping to carry out. Insert the following after the layer definition of the VTS you inserted earlier:
 	```javascript
 	style.layers.forEach(layer => {
 		// ol-mapbox-style doesn't like the 0 opacity for the icon colours, so we replace them here
