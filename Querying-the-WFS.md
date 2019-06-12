@@ -67,7 +67,7 @@ We are instead going to focus on the external WMS and our own WFS.
 		var wfsinfo = document.getElementById('wfsinfo');
 		var wmsinfo = document.getElementById('wmsinfo');
 		```
-		This merely sets up a few variables to the various html elements. This helps keep the code tidy but serves no actual procedural purpose.
+		This sets up a few variables to more easily access the various html elements in the following functions. This helps keep the code tidy but serves no actual procedural purpose.
 
 	*
 		```javascript
@@ -94,9 +94,9 @@ We are instead going to focus on the external WMS and our own WFS.
 			}
 		});
 		```
-		Since a WMS (the DEFRA layer) doesn't carry feature information, but the information can be requested from the server, we need to register a click on the map layer and collect the coordinates.
+		Since a WMS (the DEFRA layer in this case) doesn't carry feature information in the data response, but the information can be requested from the server, we need to register a click on the map layer and collect the coordinates.
 
-		We can use these coordinates for all sorts, see the further thoughts section below. For now we are simply displaying them at the top of our information box.
+		We could use these coordinates for a variety of operations. See the further thoughts section below for a few ideas. For now we are simply displaying them at the top of our information box.
 
 	*
 		```javascript
@@ -114,7 +114,7 @@ We are instead going to focus on the external WMS and our own WFS.
 		```
 		The `wmsSelected` function is called by our "click event capture" code we just explained. This sends a request to the WMS service for information about the specific point we clicked.
 
-		Annoyingly from a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. Yes - we shudder at the thought of that, but it is easiest for the demonstration.
+		Annoyingly from a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. *Yes - we shudder at the thought of that too, but it is easiest for the demonstration.*
 
 	*
 		```javascript
@@ -513,7 +513,9 @@ As you click on parts of the map now a window should pop up showing you the laye
 </details>
 
 ### Congratulation - you have reached the end of our workshop tutorial
-Feel free to play with the parameters in your working file, fiddle with the styling or try out other wacky ideas. We are giving you some of those in the next section.
+Feel free to play with the parameters in your working file, fiddle with the styling or try out other wacky ideas. If you come up with a cool extension to our tutorial let us know and we might include it for future users.
+
+Check out the [[Further thoughts]] section for a couple of ideas from our side.
 
 <p align="center">
 < [[Displaying the WFS]] | [[Further thoughts]] >
