@@ -52,7 +52,7 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 			}),
 			style: 'default'
 		})
-	})
+	});
 	```
 	This section defines the WMTS layer. The layer is straight forward in our case as the Layer Source contains most of the configuration and due to the nature of a WMTS the data is already styled and configured ready for us to use.
 
@@ -141,7 +141,7 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 				}),
 				style: 'default'
 			})
-		})
+		});
 		
 		var map = new ol.Map({
 			layers: [
