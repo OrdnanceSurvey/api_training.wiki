@@ -2,7 +2,7 @@ Vector Tile Services are relatively new "kids on the block" compared to the more
 
 In short:
 * VTS typically renders more quickly than WFS due to optimised data delivery methods and lack of server side processing
-* VTS in terms of useability is very similar to client-side rendered and queried WFS
+* VTS in terms of usability is very similar to client-side rendered and queried WFS
 * VTS will always load all of the features at the requested resolution/zoom level
 * VTS does not support server-side filtering, all filtering is achieved by the client
 * VTS can be styled quite easily (compared to WFS styling) to user needs
@@ -14,7 +14,7 @@ In short:
 	```
 	This script is vital to allow us to render the VTS tiles in our client.
 
-2. Next we need to define a few variables that are crucial to the VTS service. These (same as the WMTS parameters) could be loaded from the Service Capabilities document, but for ease of overview we define them explicitely. Add the following to the end of the list containing `var wmtsMatrixIds`:
+2. Next we need to define a few variables that are crucial to the VTS service. These (same as the WMTS parameters) could be loaded from the Service Capabilities document, but for ease of overview we define them explicitly. Add the following to the end of the list containing `var wmtsMatrixIds`:
 
 	```javascript
 	var vtsResolutions = [39051.31776841338,19525.65888420669,9762.829442103344,4881.414721051672,2440.707360525836,1220.353680262918,610.176840131459,305.0884200657295,152.54421003286475,76.27210501643238,38.13605250821619,19.068026254108094,9.534013127054047,4.767006563527024,2.383503281763512,1.191751640881756,0.595875820440878,0.297937910220439,0.1489689551102195,0.07448447755510974];
@@ -37,10 +37,10 @@ In short:
 	xmlhttp.send();
 	var style = JSON.parse(xmlhttp.responseText);
 	```
-	This code loads the tilesheet using your API key provided in the common/main.js file and parses the result (aka the style sheet) into the `style` variable ready for us to use.
+	This code loads the stylesheet using your API key provided in the common/main.js file and parses the result (aka the style sheet) into the `style` variable ready for us to use.
 
-4. Now that we have the style we have to add the VTS source. OpenLayers natively supports Vector Tiles, simply copy and paste the following after the previous section:
-	```javascript	  
+4. Now that we have the style we have to add the VTS source. OpenLayers readily supports Vector Tiles, simply copy and paste the following after the previous section:
+	```javascript
 	var vtssource = new ol.source.VectorTile({
 		format: new ol.format.MVT(),
 		url: tiles + '?key=' + config.keys.datahub,
@@ -66,7 +66,7 @@ In short:
 		source: vtssource
 	});
 	```
-	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unecessary amounts of information and while we zoom in we don't get information at the Premium levels which currently don't exist in the VTS. The resolution values relate to the source.
+	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unnecessary amounts of information and while we zoom in we don't get information at the Premium levels which currently don't exist in the VTS. The resolution values relate to the source.
 
 6. Add the VTS layer to your map by making sure the `layers` section in the `var map` definition looks like this (again, watch the commas):
 	```javascript
