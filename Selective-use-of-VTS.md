@@ -1,6 +1,6 @@
 While there are some legitimate uses for using a VTS in the way we have just seen, today we are only interested in two feature groups - Water and Buildings.
 
-Unlike a WFS which allows us to filter the returned results by sending the filter query to the server, a VTS will return all of the features contained in the requested tiles and then rely on the client to style and filter. This approach has advantages and disadvantages, but crucially allows us great flexibility in dynamically styling features without needed extra requests to the service.
+Unlike a WFS which allows us to filter the returned results by sending the filter query to the server, a VTS will return all of the features contained in the requested tiles and then rely on the client to style and filter. This approach allows us greater flexibility in dynamically styling features without needing extra requests to the service.
 
 For our use case we are going to restrict the rendering of our features to only District Buildings and Water Courses.
 
@@ -53,9 +53,7 @@ For our use case we are going to restrict the rendering of our features to only 
 	```
 	This code will first remove all styles for layers we don't want (any of those not listed in the `if` clauses) and then replace the existing styles for those we do want.
 
-	Strictly speaking this is a simple replacing of elements in the `style` JSON Object and not specific to creating the mapping, but to somebody not experienced in working with JSON this can look rather chaotic.
-
-	The logic boils down to:
+	So:
 	* if the layer name in question is not one of the listed ones, then
 		* delete the layer style definition.
 	* otherwise
