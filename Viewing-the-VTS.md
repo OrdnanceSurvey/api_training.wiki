@@ -101,3 +101,7 @@ In short:
 11. Save the working file and reload the page again to see the difference in styling.
 
 One of the main benefits of the VTS is the ability to create your own unique style for the data. You can use the stylesheet our client downloads using the "inefficient loader script" from earlier as a basis for your own styles. To use them simply ensure the styles are loaded into the style variable and are in the correct format.
+
+<p align="center">
+< [[Overlaying data]] | [[Selective use of VTS]] >
+</p>
