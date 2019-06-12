@@ -85,7 +85,7 @@ Nevertheless, we are going to show you how it can be achieved and integrate it f
 		dataProjection: 'EPSG:27700'
 	}),
 ```
-We use the format of GeoJSON as opposed to the native WFS. The WFS format defaults to GML and our service currently returns GML in YX coordinate order as opposed to XY. While OpenLayers can deal with this through a custom projection, for ease of use and cleanliness of the code in this demo we decided to simply use GeoJSON as output format.
+We use the format of GeoJSON as opposed to the native WFS. The WFS format defaults to GML and our service currently returns GML in `YX` coordinate order as opposed to `XY`. While OpenLayers can deal with this through a custom projection, for ease of use and cleanliness of the code in this demo we decided to simply use GeoJSON as output format.
 
 ```javascript
 	loader: function(extent, resolution, projection) {
@@ -119,7 +119,7 @@ We use the format of GeoJSON as opposed to the native WFS. The WFS format defaul
 		loader(url, wfsSource, index, count, rcount);
 	},
 ```
-Most of this section merely defines the URL we want our loader to use. This could be built more efficiently and most of the parameters could again come from an automated Capabilities reader.
+Most of this section defines the URL we want our loader to use. This could be built more efficiently and most of the parameters could again come from an automated Capabilities reader.
 
 The loader is also instructed to clear the layer on each redraw, as otherwise we would load the same features over and over with each request. This can also be mitigated with a more complex loader function.
 
@@ -156,7 +156,7 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 	`style` defines the style for all features in the layer. While we can use more intelligent styling, since we have requested a particular feature (`Buildings`) we only need to define a simple style for these. In this case we are opting for a blue translucent background (`rgba(0,255,255,0.2)` - 0.2 defines the opacity of the colour) and a solid red outline.
 
-	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at "stupid" scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OSMM Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitely during development is a good idea for reference purposes.
+	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at "stupid" scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes.
 
 4. Finally we need to make sure our `var map` section now looks like this:
 
@@ -181,7 +181,7 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 5. Save your working document and reload the file in the browser.
 
-You will now see the VTS layers appear for all reasonable OpenData zoom levels and the WFS layer appear for the three most detailed zoom levels representing OSMM Topography Layer data. Note the speed difference in rendering and until all buildings are displayed - you may need to wait a few seconds after zooming to the detailed levels before you see any WFS features rendering.
+You will now see the VTS layers appear for all reasonable OpenData zoom levels and the WFS layer appear for the three most detailed zoom levels representing OS MasterMap Topography Layer data. Note the speed difference in rendering and until all buildings are displayed - you may need to wait a few seconds after zooming to the detailed levels before you see any WFS features rendering.
 
 <details><summary>template.html</summary>
 <p>
