@@ -56,7 +56,7 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	```
 	This section defines the WMTS layer. The layer is straight forward in our case as the Layer Source contains most of the configuration and due to the nature of a WMTS the data is already styled and configured ready for us to use.
 
-	`url: config.urls.wmts+'?key='+config.keys.datahub,` relates to the common/main.js file where we have previously included out datahub API key and the url for the wmts is also defined.
+	`url: config.urls.wmts+'?key='+config.keys.datahub,` relates to the common/main.js file where we have previously included our OS Data Hub API key and the url for the wmts is also defined.
 
 	The remaining parameters can be obtained from the technical documentation for the service or via the GetCapabilities response.
 
@@ -172,7 +172,7 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	* API Key incorrect or not copied into the right place
 	* main.js file not saved after adding the key
 	* Data Hub Project does not contain the WMTS API
-* Hit F12 and take a look at the developer console for more hints - most are very obvious
+* Hit F12 and take a look at the developer console for more information if you get stuck
 
 <p align="center">
 < [[Data Hub registration]] | [[Overlaying data]] >
