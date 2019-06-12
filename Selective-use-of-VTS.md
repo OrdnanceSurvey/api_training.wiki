@@ -48,7 +48,7 @@ For our use case we are going to restrict the rendering of our features to only 
 		}
 	});
 	style.layers = style.layers.filter(function (el) {
-	  return el != null;
+		return el != null;
 	});
 	```
 	This code will first remove all styles for layers we don't want (any of those not listed in the `if` clauses) and then replace the existing styles for those we do want.
@@ -151,37 +151,36 @@ For our use case we are going to restrict the rendering of our features to only 
 				layer.paint['icon-color'] = layer.paint['icon-color'].replace(',0)', ',1)');
 			};
 			if (layer['source-layer'] != 'district_buildings' &&
-				layer['source-layer'] != 'local_buildings' &&
-				layer['source-layer'] != 'surfacewater (National)' &&
-				layer['source-layer'] != 'surfacewater (Regional)' &&
-				layer['source-layer'] != 'surfacewater (Local)' &&
-				layer['source-layer'] != 'foreshore' &&
-				layer['source-layer'] != 'waterlines (National)' &&
-				layer['source-layer'] != 'waterlines (Regional)' &&
-				layer['source-layer'] != 'waterlines (District)' &&
-				layer['source-layer'] != 'waterlines (Local)') {
-					delete style.layers[style.layers.indexOf(layer)];
-				} else {
-					if(layer['source-layer'] == 'district_buildings' ||
-					layer['source-layer'] == 'local_buildings') {
-						if(layer.paint && layer.paint['fill-color']) {
-							layer.paint['fill-color'] = '#00FF00';
-						}
-					}
-					if(layer['source-layer'] == 'surfacewater (National)' ||
-					layer['source-layer'] == 'surfacewater (Regional)' ||
-					layer['source-layer'] == 'surfacewater (Local)') {
-						if(layer.paint && layer.paint['fill-color']) {
-							layer.paint['fill-color'] = '#00FFFF';
-						}
+			layer['source-layer'] != 'local_buildings' &&
+			layer['source-layer'] != 'surfacewater (National)' &&
+			layer['source-layer'] != 'surfacewater (Regional)' &&
+			layer['source-layer'] != 'surfacewater (Local)' &&
+			layer['source-layer'] != 'foreshore' &&
+			layer['source-layer'] != 'waterlines (National)' &&
+			layer['source-layer'] != 'waterlines (Regional)' &&
+			layer['source-layer'] != 'waterlines (District)' &&
+			layer['source-layer'] != 'waterlines (Local)') {
+				delete style.layers[style.layers.indexOf(layer)];
+			} else {
+				if(layer['source-layer'] == 'district_buildings' ||
+				layer['source-layer'] == 'local_buildings') {
+					if(layer.paint && layer.paint['fill-color']) {
+						layer.paint['fill-color'] = '#00FF00';
 					}
 				}
-			});
-			style.layers = style.layers.filter(function (el) {
-			  return el != null;
-			});
+				if(layer['source-layer'] == 'surfacewater (National)' ||
+				layer['source-layer'] == 'surfacewater (Regional)' ||
+				layer['source-layer'] == 'surfacewater (Local)') {
+					if(layer.paint && layer.paint['fill-color']) {
+						layer.paint['fill-color'] = '#00FFFF';
+					}
+				}
+			}
 		});
-		
+		style.layers = style.layers.filter(function (el) {
+			return el != null;
+		});
+			
 		var styleFn = olms.stylefunction(vts, style, 'esri', vtsResolutions);
 		
 		var defraSource = new ol.source.TileWMS({
