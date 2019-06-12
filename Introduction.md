@@ -4,7 +4,7 @@ You will need to download the GitHub repository to your computer and unzip it to
 
 <details><summary>Click to show the current folder/file structure</summary>
 <p>
-(*italics* denotes a folder):
+(**italics** denotes a folder):
 
 * *common*
 	* *lib*
@@ -31,15 +31,15 @@ The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples
 
 </p></details>
 
-You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use, though any good raw text editor will suffice.
+You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use.
 
-The workshop has been developed and tested using **Google Chrome** as the displaying browser. If at all possible we would recommend you using the same browser. The material has not been designed to be cross-browser compatible, though most modern browsers should be able to cope with it.
+The workshop has been developed and tested using **Google Chrome** to view the results. We would recommend you using the same browser. 
 
 ## General guidance
 
 This guide will make extensive use of code snippets and the `template.html` file found in the main directory.
 
-While you can edit the `template.html` file directly for the workshop we would recommend making a copy and using this instead, keeping the original template file clean for another run through. Either way we are going to refer to your "working" file throughout the guide.
+While you can edit the `template.html` file directly for the workshop we would recommend making a copy and using this instead, keeping the original template file clean for another run through. Either way we are going to refer to your **working file** throughout the guide.
 
 If at any point you want to start from the beginning simply re-download the GitHub repository again and start from scratch.
 
