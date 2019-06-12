@@ -4,7 +4,7 @@ We have also included a OS Names "Hackathon key". Using this you could create a 
 
 **Happy experimenting and exploring**
 
-Finally - The code style we have used for this workshop is very basic. A much more robust, modern and production ready approach can be found in our [OS Datahub API Demos Github Repo](https://github.com/OrdnanceSurvey/OS-Data-Hub-API-Demos/).
+Finally - The code style we have used for this workshop is very basic. A much more robust, modern and production ready approach can be found in our OS Data Hub API Demos [GitHub Repo](https://github.com/OrdnanceSurvey/OS-Data-Hub-API-Demos/).
 
 <p align="center">
 < [[Querying the WFS]]
