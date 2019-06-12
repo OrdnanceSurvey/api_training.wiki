@@ -80,6 +80,135 @@ In short:
 
 	You will see the data styled according to your browser's default style definition for the types of features found. In our testing this showed as blue linework without fills, but may be different for you.
 
+<details><summary>intermediate template.html</summary>
+<p>
+
+```html
+<!doctype html>
+
+<html>
+<head>
+	<meta charset="utf-8">
+
+	<title>Template Title</title>
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
+
+	<link rel="stylesheet" href="common/styles/ol.css" />
+	<link rel="stylesheet" href="common/main.css">
+	
+	<style type="text/css">
+		
+	</style>
+
+	<script type="text/javascript">
+		
+	</script>
+  
+</head>
+
+<body>
+
+	<!-- Add main page content here -->
+	<div id="map" class="map"></div>
+	<!-- End of main page content -->
+
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
+	<script type="text/javascript" src="common/lib/proj4.js"></script>
+	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
+	<script type="text/javascript" src="common/main.js"></script>
+  
+	<!-- Begin of Main Map creation scripts -->
+	<script type="text/javascript">
+		var projection = bng;
+		var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
+		var wmtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+		var vtsResolutions = [39051.31776841338,19525.65888420669,9762.829442103344,4881.414721051672,2440.707360525836,1220.353680262918,610.176840131459,305.0884200657295,152.54421003286475,76.27210501643238,38.13605250821619,19.068026254108094,9.534013127054047,4.767006563527024,2.383503281763512,1.191751640881756,0.595875820440878,0.297937910220439,0.1489689551102195,0.07448447755510974];
+		var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+		var vtsOrigin = [-9597137.348713825,4470073.533885086];
+		var tiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
+		var vtsExtent = [5517.69000000041,5177.230000000447,655672.1661999999,1220308.960000001];
+		
+		xmlhttp=new XMLHttpRequest();
+		xmlhttp.open("GET", config.urls.vts+'/resources/styles?key='+config.keys.datahub, false);
+		xmlhttp.send();
+		var style = JSON.parse(xmlhttp.responseText);
+		
+		var vtssource = new ol.source.VectorTile({
+			format: new ol.format.MVT(),
+			url: tiles + '?key=' + config.keys.datahub,
+			attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
+			projection: projection,
+			tileGrid: new ol.tilegrid.TileGrid({
+				extent: vtsExtent,
+				origin: vtsOrigin,
+				resolutions: vtsResolutions,
+				tileSize: [512,512]
+			})
+		});
+		
+		var vts = new ol.layer.VectorTile({
+			maxResolution: 2440.707360525836,
+			minResolution: 1.191751640881756,
+			source: vtssource
+		});
+		
+		var defraSource = new ol.source.TileWMS({
+			attributions: '&copy; <a href="https://environment.data.gov.uk">DEFRA</a>',
+			url: 'https://environment.data.gov.uk/spatialdata/risk-of-flooding-from-multiple-sources-risk-band/wms',
+			params: {
+				LAYERS: ',Risk_of_Flooding_from_Multiple_Sources_Risk_Band'
+			}
+		});
+		
+		var defra = new ol.layer.Tile({
+			source: defraSource,
+			opacity: 0.75
+		});
+		
+		var basemap = new ol.layer.Tile({
+			source: new ol.source.WMTS({
+				attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
+				url: config.urls.wmts+'?key='+config.keys.datahub,
+				layer: 'Road_27700',
+				matrixSet: 'EPSG:27700',
+				format: 'image/png',
+				projection: projection,
+				tileGrid: new ol.tilegrid.WMTS({
+					extent: projection.getExtent(),
+					resolutions: wmtsResolutions,
+					matrixIds: wmtsMatrixIds
+				}),
+				style: 'default'
+			})
+		});
+		
+		var map = new ol.Map({
+			layers: [
+				basemap,
+				defra,
+				vts
+			],
+			target: 'map',
+			view: new ol.View({
+			projection: projection,
+			center: [437290,115547],
+			resolutions: wmtsResolutions,
+			zoom: 9
+			})
+		});
+	</script>
+	<!-- End of Main Map creation scripts -->
+  
+</body>
+</html>
+```
+
+</p>
+</details>
+
 8. To make sure the styling is applied to the VTS we need to add a little "helper" line calling the styling function. Add the following after the VTS layer definition `var vts`:
 	```javascript
 	var styleFn = olms.stylefunction(vts, style, 'esri', vtsResolutions);
@@ -101,6 +230,144 @@ In short:
 11. Save the working file and reload the page again to see the difference in styling.
 
 One of the main benefits of the VTS is the ability to create your own unique style for the data. You can use the stylesheet our client downloads using the "inefficient loader script" from earlier as a basis for your own styles. To use them simply ensure the styles are loaded into the style variable and are in the correct format.
+
+<details><summary>template.html</summary>
+<p>
+
+```html
+<!doctype html>
+
+<html>
+<head>
+	<meta charset="utf-8">
+
+	<title>Template Title</title>
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
+
+	<link rel="stylesheet" href="common/styles/ol.css" />
+	<link rel="stylesheet" href="common/main.css">
+	
+	<style type="text/css">
+		
+	</style>
+
+	<script type="text/javascript">
+		
+	</script>
+  
+</head>
+
+<body>
+
+	<!-- Add main page content here -->
+	<div id="map" class="map"></div>
+	<!-- End of main page content -->
+
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
+	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
+	<script type="text/javascript" src="common/lib/proj4.js"></script>
+	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
+	<script type="text/javascript" src="common/main.js"></script>
+  
+	<!-- Begin of Main Map creation scripts -->
+	<script type="text/javascript">
+		var projection = bng;
+		var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
+		var wmtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
+		var vtsResolutions = [39051.31776841338,19525.65888420669,9762.829442103344,4881.414721051672,2440.707360525836,1220.353680262918,610.176840131459,305.0884200657295,152.54421003286475,76.27210501643238,38.13605250821619,19.068026254108094,9.534013127054047,4.767006563527024,2.383503281763512,1.191751640881756,0.595875820440878,0.297937910220439,0.1489689551102195,0.07448447755510974];
+		var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
+		var vtsOrigin = [-9597137.348713825,4470073.533885086];
+		var tiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
+		var vtsExtent = [5517.69000000041,5177.230000000447,655672.1661999999,1220308.960000001];
+		
+		xmlhttp=new XMLHttpRequest();
+		xmlhttp.open("GET", config.urls.vts+'/resources/styles?key='+config.keys.datahub, false);
+		xmlhttp.send();
+		var style = JSON.parse(xmlhttp.responseText);
+		
+		var vtssource = new ol.source.VectorTile({
+			format: new ol.format.MVT(),
+			url: tiles + '?key=' + config.keys.datahub,
+			attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
+			projection: projection,
+			tileGrid: new ol.tilegrid.TileGrid({
+				extent: vtsExtent,
+				origin: vtsOrigin,
+				resolutions: vtsResolutions,
+				tileSize: [512,512]
+			})
+		});
+		
+		var vts = new ol.layer.VectorTile({
+			maxResolution: 2440.707360525836,
+			minResolution: 1.191751640881756,
+			source: vtssource
+		});
+		
+		style.layers.forEach(layer => {
+			// ol-mapbox-style doesn't like the 0 opacity for the icon colours, so we replace them here
+			if(layer.paint && layer.paint['icon-color']) {
+				layer.paint['icon-color'] = layer.paint['icon-color'].replace(',0)', ',1)');
+			};
+		});
+		
+		var styleFn = olms.stylefunction(vts, style, 'esri', vtsResolutions);
+		
+		var defraSource = new ol.source.TileWMS({
+			attributions: '&copy; <a href="https://environment.data.gov.uk">DEFRA</a>',
+			url: 'https://environment.data.gov.uk/spatialdata/risk-of-flooding-from-multiple-sources-risk-band/wms',
+			params: {
+				LAYERS: ',Risk_of_Flooding_from_Multiple_Sources_Risk_Band'
+			}
+		});
+		
+		var defra = new ol.layer.Tile({
+			source: defraSource,
+			opacity: 0.75
+		});
+		
+		var basemap = new ol.layer.Tile({
+			source: new ol.source.WMTS({
+				attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
+				url: config.urls.wmts+'?key='+config.keys.datahub,
+				layer: 'Road_27700',
+				matrixSet: 'EPSG:27700',
+				format: 'image/png',
+				projection: projection,
+				tileGrid: new ol.tilegrid.WMTS({
+					extent: projection.getExtent(),
+					resolutions: wmtsResolutions,
+					matrixIds: wmtsMatrixIds
+				}),
+				style: 'default'
+			})
+		});
+		
+		var map = new ol.Map({
+			layers: [
+				basemap,
+				defra,
+				vts
+			],
+			target: 'map',
+			view: new ol.View({
+			projection: projection,
+			center: [437290,115547],
+			resolutions: wmtsResolutions,
+			zoom: 9
+			})
+		});
+	</script>
+	<!-- End of Main Map creation scripts -->
+  
+</body>
+</html>
+```
+
+</p>
+</details>
 
 <p align="center">
 < [[Overlaying data]] | [[Selective use of VTS]] >
