@@ -1,6 +1,5 @@
-As an additional bonus we are going to query the data now. While our VTS currently doesn't hold much interesting attribution in it, once we add OSMM Topography Layer data, the ability to query the VTS will be a great addition to many workflows.
-
-We are instead going to focus on the external WMS and our own WFS.
+As an additional bonus we are going to query the data now. 
+We are going to focus on the Environment Agency/DEFRA WMS and our own WFS.
 
 1. First, add the following between the `<style type="text/css"></style>` tags at the top of your working document:
 	```css
@@ -114,7 +113,7 @@ We are instead going to focus on the external WMS and our own WFS.
 		```
 		The `wmsSelected` function is called by our "click event capture" code we just explained. This sends a request to the WMS service for information about the specific point we clicked.
 
-		Annoyingly from a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. *Yes - we shudder at the thought of that too, but it is easiest for the demonstration.*
+		From a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. While this is not ideal for visual purposes, many WMS services return their results in this way and integrating the response more "nicely" requires significant code.
 
 	*
 		```javascript
