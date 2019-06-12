@@ -9,5 +9,5 @@ Replace the word PLACEHOLDER in the following section in the file with your API 
 ```
 
 <p align="center">
-< [[Home]] | [[Datahub registration]] >
+< [[Introduction]] | [[Your first WMTS map]] >
 </p>
