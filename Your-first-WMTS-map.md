@@ -1,4 +1,4 @@
-Let's start by setting up a basic web map using the OS Datahub WMTS service.
+Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 
 1. Open your working file in a text editor.
 
@@ -31,9 +31,9 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 	```
 	This sets up a few crucial pieces of information for OpenLayers.
 	
-	The bng variable is taken from our common/main.js file and includes the definition for the EPSG:27700 projection. This projection is not natively included in OpenLayers and therefore has to be manually defined.
+	The bng variable is taken from our common/main.js file and includes the definition for the EPSG:27700 projection. This projection is not included by default in OpenLayers and therefore has to be manually defined.
 
-	The resolutions and matrixIds (read: Zoom Levels) can be loaded automatically from the GetCapabilities document of the service, but for our ease of use and understanding we have defined them explicitely. We define them specifically as `wmtsResolutions` and `wmtsMatrixIds` for a reason - more on that later.
+	The resolutions and matrixIds (read: Zoom Levels) can be loaded automatically from the GetCapabilities document of the service, but for our ease of use and understanding we have defined them explicitly. We define them specifically as `wmtsResolutions` and `wmtsMatrixIds` for a reason - more on that later.
 
 4. Next add the following:
 	```javascript
@@ -77,7 +77,7 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 	```
 	We will be using the `layers` section a few times throughout this workshop to add further data layers to our map.
 
-	The center coordinates currently place the map over OS HQ in Southampton. While the zoom level shows the most amount of detail using non-Premium datasets. Simply zoom in on your map to see premium data.
+	The center coordinates currently place the map over OS HQ in Southampton. While the zoom level shows the most amount of detail using non-Premium data sets. Simply zoom in on your map to see premium data.
 
 6. Speaking of zooming in, save your working file and then open this in a browser. You should now see a map of Southampton loading.
 
@@ -171,9 +171,9 @@ Let's start by setting up a basic web map using the OS Datahub WMTS service.
 * Map tiles not displaying
 	* API Key incorrect or not copied into the right place
 	* main.js file not saved after adding the key
-	* Datahub Project does not contain the WMTS API
+	* Data Hub Project does not contain the WMTS API
 * Hit F12 and take a look at the developer console for more hints - most are very obvious
 
 <p align="center">
-< [[Datahub registration]] | [[Overlaying data]] >
+< [[Data Hub registration]] | [[Overlaying data]] >
 </p>
