@@ -37,3 +37,7 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	Due to the nature of the WMS service standards we can't style this data any further. Unfortunately this means the buildings are now not particularly clear as the colour scheme clashes with ours.
 	
 	Thankfully our new VTS (Vector Tile Service) will be able to save the day - and do so efficiently.
+
+<p align="center">
+< [[Your first WMTS map]] | [[Viewing the VTS]] >
+</p>
