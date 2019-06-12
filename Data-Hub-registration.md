@@ -1,12 +1,50 @@
-First you will need and account on the [OS Data Hub](https://osdatahub.os.uk) and create a project, adding all 3 available APIs (WMTS, WFS, VTS) to this.
+Select as appropriate depending on whether you
 
-Copy the key for your project and open `common\main.js` in a text editor. If your file extensions are not visible this is the javascript file in the folder `common`.
+<details><summary>have an active account on the OS Data Hub</summary>
+<p>
 
-Replace the word PLACEHOLDER in the following section in the file with your API Key:
-```
-	"keys": {
-		"datahub": "PLACEHOLDER",
-```
+1. Go to [OS Data Hub](https://osdatahub.os.uk)
+2. Sign in with your existing user credentials
+3. Click on `API projects`
+4. Click on `Create a new project`
+5. Enter a suitable name for your project (this is only visible on the project view)
+6. Click on `Add API`
+7. In the following window add the three APIs (VTS, WFS, WMTS) to the project
+8. Copy the API Key for your project
+9. Open the file `main.js` in a text editor
+	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
+10. Paste the key where it says `PLACEHOLDER` in the following line
+	```
+	"datahub": "PLACEHOLDER",
+	```
+11. Save the file
+
+</p>
+</details>
+
+<details><summary>DO NOT have an active account on the OS Data Hub</summary>
+<p>
+
+1. Go to [OS Data Hub](https://osdatahub.os.uk)
+2. Click register
+3. Use the email address you used to sign up for the workshop event
+4. Follow the prompts until you see the OS Data Hub Dashboard
+5. Click on `API projects`
+6. Click on `Create a new project`
+7. Enter a suitable name for your project (this is only visible on the project view)
+8. Click on `Add API`
+9. In the following window add the three APIs (VTS, WFS, WMTS) to the project
+10. Copy the API Key for your project
+11. Open the file `main.js` in a text editor
+	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
+12. Paste the key where it says `PLACEHOLDER` in the following line
+	```
+	"datahub": "PLACEHOLDER",
+	```
+13. Save the file
+
+</p>
+</details> 
 
 <p align="center">
 < [[Introduction]] | [[Your first WMTS map]] >
