@@ -1,4 +1,4 @@
-As part of the workshop we have included an OS Places "Hackathon key". The service configuration details are in the main.js file. If you are a little savvy you should be able to get the address of a selected building. Take a look at [OS API Docs](https://apidocs.os.uk) for details on the OS Places API. *Hint: Try using a "nearest to coordinate" approach.*
+As part of the workshop we have included an OS Places "Hackathon key". The service configuration details are in the main.js file. If you are a want you could try to get the address of a selected building. Take a look at [OS API Docs](https://apidocs.os.uk) for details on the OS Places API. *Hint: Try using a "nearest to coordinate" approach.*
 
 We have also included a OS Names "Hackathon key". Using this you could create a gazetteer search for users to center the map on their location of choice.
 
