@@ -182,3 +182,7 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 5. Save your working document and reload the file in the browser.
 
 You will now see the VTS layers appear for all reasonable OpenData zoom levels and the WFS layer appear for the three most detailed zoom levels representing OSMM Topography Layer data. Note the speed difference in rendering and until all buildings are displayed - you may need to wait a few seconds after zooming to the detailed levels before you see any WFS features rendering.
+
+<p align="center">
+< [[Selective use of VTS]] | [[Querying the WFS]] >
+</p>
