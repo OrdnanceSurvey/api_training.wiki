@@ -55,3 +55,7 @@ For our use case we are going to restrict the rendering of our features to only 
 	In essence you have highlighted specific features to stand out in relation to the underlying basemap and the environmental data.
 	
 	*If the colour scheme is not to your taste you can change it by adjusting the two `layer.paint['fill-color']` values in the code.
+
+<p align="center">
+< [[Viewing the VTS]] | [[Displaying the WFS]] >
+</p>
