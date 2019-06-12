@@ -2,7 +2,10 @@
 
 You will need to download the GitHub repository to your computer and unzip it to a location where you can edit the resulting files.
 
-The folder structure at the moment looks like this (*italics* denotes a folder):
+<details><summary>Click to show the current folder/file structure</summary>
+<p>
+(*italics* denotes a folder):
+
 * *common*
 	* *lib*
 		* *ol-mapbox-style*
@@ -25,6 +28,12 @@ The folder structure at the moment looks like this (*italics* denotes a folder):
 * wmts.html
 
 The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop.
+
+</p></details>
+
+You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use, though any good raw text editor will suffice.
+
+The workshop has been developed and tested using **Google Chrome** as the displaying browser. If at all possible we would recommend you using the same browser. The material has not been designed to be cross-browser compatible, though most modern browsers should be able to cope with it.
 
 ## General guidance
 
