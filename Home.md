@@ -1,6 +1,6 @@
 This wiki serves as the step-by-step guidance through the Discover Open MasterMap workshop practical session. The pages are intended to be followed in the order given in the sidebar.
 
-Should the sidebar not be visible simply follow the links at the top and bottom of each instruction page.
+Should the sidebar not be visible simply follow the links at the bottom of each instruction page.
 
 If you are following this tutorial after the workshop please note that you will require an active account on the OS Datahub to obtain the relevant license key.
 
