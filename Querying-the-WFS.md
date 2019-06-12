@@ -163,5 +163,5 @@ As you click on parts of the map now a window should pop up showing you the laye
 Feel free to play with the parameters in your working file, fiddle with the styling or try out other wacky ideas. We are giving you some of those in the next section.
 
 <p align="center">
-< [[Displaying the WFS]] | [[Further toughts]] >
+< [[Displaying the WFS]] | [[Further thoughts]] >
 </p>
