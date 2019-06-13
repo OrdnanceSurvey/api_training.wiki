@@ -1,6 +1,6 @@
 Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 
-1. Open your working file in a text editor.
+1. Open your working file (`template.html` or the copy you have made of it) in a text editor.
 
 	The file is currently a basic html frame with some pre-loaded javascript libraries.
 
@@ -16,14 +16,17 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	
 	<!-- End of main page content -->
 	```
-	we first need to add our map container. To do this add the following in between the markers:
+	we first need to add our map container. To do this add the following in the blank line between the markers:
 	```
 	<div id="map" class="map"></div>
 	```	
 	This on its own will do nothing visible to our map as we have not told OpenLayers to create a map yet.
 
-3. To initiate OpenLayers we need to add a few things in between the <script> tags marked as "Main creation scripts". The following code snippets have to be added one after another, but we will explain them along the way.
+3. To initiate OpenLayers we need to add a few things in between the `<script>` tags marked as `<!-- Begin/End of Main Map creation scripts -->`.
 
+	The following code snippets have to be added one after another, but we will explain them along the way.
+
+	First copy and paste this directly after the `<script>` tag towards the bottom of the working file.
 	```javascript
 	var projection = bng;
 	var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
@@ -31,9 +34,9 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	```
 	This sets up a few crucial pieces of information for OpenLayers.
 	
-	The bng variable is taken from our common/main.js file and includes the definition for the EPSG:27700 projection. This projection is not included by default in OpenLayers and therefore has to be manually defined.
+	The `bng` variable is taken from our `common/main.js` file and includes the definition for the EPSG:27700 projection. This projection is not included by default in OpenLayers and therefore has to be manually defined.
 
-	The resolutions and matrixIds (read: Zoom Levels) can be loaded automatically from the GetCapabilities document of the service, but for our ease of use and understanding we have defined them explicitly. We define them specifically as `wmtsResolutions` and `wmtsMatrixIds` for a reason - more on that later.
+	The resolutions and matrixIds (read: Zoom Levels) can be loaded automatically from the GetCapabilities document of the service, but for ease of use and understanding we have defined them explicitly in this tutorial. We define them specifically as `wmtsResolutions` and `wmtsMatrixIds` for clarity reasons - more on that later.
 
 4. Next add the following:
 	```javascript
@@ -80,6 +83,8 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	The center coordinates currently place the map over OS HQ in Southampton. While the zoom level shows the most amount of detail using non-Premium data sets. Simply zoom in on your map to see premium data.
 
 6. Speaking of zooming in, save your working file and then open this in a browser. You should now see a map of Southampton loading.
+
+Remember, if you need to see the full **working file** up until now, just click on `template.html` below.
 
 <details><summary>template.html</summary>
 <p>
