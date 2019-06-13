@@ -38,7 +38,7 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 
 	The resolutions and matrixIds (read: Zoom Levels) can be loaded automatically from the GetCapabilities document of the service, but for ease of use and understanding we have defined them explicitly in this tutorial. We define them specifically as `wmtsResolutions` and `wmtsMatrixIds` for clarity reasons - more on that later.
 
-4. Next add the following below the above code:
+4. Next add the following below the previous code:
 	```javascript
 	var basemap = new ol.layer.Tile({
 		source: new ol.source.WMTS({
