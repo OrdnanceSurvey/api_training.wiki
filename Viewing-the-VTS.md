@@ -217,14 +217,20 @@ In short:
 </p>
 </details>
 
-8. To make sure the styling is applied to the VTS we need to add a little "helper" line calling the styling function. Add the following after the VTS layer definition `var vts`:
+8. To make sure the styling is applied to the VTS we need to add a little "helper" line calling the styling function.
+
+	Add the following after the VTS layer definition `var vts`:
 	```javascript
 	var styleFn = olms.stylefunction(vts, style, 'esri', vtsResolutions);
 	```
 
-9. Save the working file and reload the browser and you will now see the VTS loading similar to the WMTS on top of the existing layers. The difference here is that the VTS data is vector data and not a flat image. As a result we can manipulate the style to suit our needs and even remove elements that we don't want or need.
+9. Save the working file and reload the browser.
 
-10. We have one small item of housekeeping to carry out. Insert the following after the layer definition of the VTS you inserted earlier:
+	You will now see the VTS loading similar to the WMTS on top of the existing layers. The difference here is that the VTS data is vector data and not a flat image. As a result we can manipulate the style to suit our needs and even remove elements that we don't want or need.
+
+10. We have one small item of housekeeping to carry out.
+
+	Insert the following after the layer definition of the VTS you inserted earlier, before `var styleFn`:
 	```javascript
 	style.layers.forEach(layer => {
 		// ol-mapbox-style doesn't like the 0 opacity for the icon colours, so we replace them here
