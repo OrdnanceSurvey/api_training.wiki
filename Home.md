@@ -4,7 +4,7 @@ Should the sidebar not be visible simply follow the links at the bottom of each 
 
 If you are following this tutorial after the workshop please note that you will require an active account on the OS Datahub to obtain the relevant license key.
 
-The keys provided for the OS Places API and OS Names API will expire on 25th June 2019, after which time you will require your own key.
+Keys for OS Places API and OS Names API will be provided on the day, but are not crucial for the tutorial to work.
 
 While there is currently no indication of the Environment Agency WMS being discontinued, please be aware that OS does not have control over this service and should it stop working we are unable to provide support.
 
