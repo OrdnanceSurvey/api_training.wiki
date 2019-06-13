@@ -1,5 +1,4 @@
-As an additional bonus we are going to query the data now. 
-We are going to focus on the Environment Agency/DEFRA WMS and our own WFS.
+As an additional bonus we are going to query the data now. We are going to use a relatively straight forward "what is at this point" type query. For this we are going to capture the location of the mouse pointer when clicking on the map and selecting any visible WFS features that might be in that area as well. We then display the Environment Agency/DEFRA WMS value and our own WFS attributes in a table.
 
 1. First, add the following between the `<style type="text/css"></style>` tags at the top of your working document:
 	```css
@@ -109,7 +108,7 @@ We are going to focus on the Environment Agency/DEFRA WMS and our own WFS.
 			if (url) {
 				document.getElementById('wmsinfo').innerHTML = '<iframe seamless src="' + url + '"></iframe>';
 			}
-		}
+		};
 		```
 		The `wmsSelected` function is called by our "click event capture" code we just explained. This sends a request to the WMS service for information about the specific point we clicked.
 
@@ -140,7 +139,7 @@ We are going to focus on the Environment Agency/DEFRA WMS and our own WFS.
 				table += '</table>';
 				wfsinfo.innerHTML = table;
 			}
-		}
+		};
 		```
 		The feature selection function `featureSelected` seems big, but in reality it only makes sure the feature information we already have is nicely rendered into a table structure. Thankfully we don't need to deal with overlapping features in this particular layer of the WFS, but this could be worked into the function via a loop of all selected features.
 
@@ -149,14 +148,16 @@ We are going to focus on the Environment Agency/DEFRA WMS and our own WFS.
 		function closeModal() {
 			select.getFeatures().clear();
 			document.getElementById('info').classList.add('hidden');
-		}
+		};
 		```
 		The last function allows us to close the overlay window containing the information by simply hiding it from view, while also clearing the `select` variable of any "residue" information.
 
 
-4. Save your working document and reload it in the browser. Your working document should now look very similar to `complete.html` in your main folder.
+4. **Save your working document and reload it in the browser.** Your working document should now look very similar to `complete.html` in your main folder.
 
-As you click on parts of the map now a window should pop up showing you the layer information of the DEFRA WMS layer. If you zoom in far enough and click on one of the drawn WFS buildings (red outline, blue fill) you will see the DEFRA information for the exact location you clicked and the building information for the building you selected.
+As you click on parts of the map now, a window should pop up showing you the layer information of the DEFRA WMS layer. If you zoom in far enough and click on one of the drawn WFS buildings (red outline, blue fill) you will see the DEFRA information for the exact location you clicked and the building information for the building you selected.
+
+Because of how we have displayed the WFS data you may notice buildings disappearing as you click on them or the layer re-drawing again.
 
 <details><summary>template.html</summary>
 <p>
