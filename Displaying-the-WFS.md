@@ -1,11 +1,10 @@
 While a WFS can be used to display data in a web map it is not designed to provide large amounts of Vector data for display purposes. This part of the demo will show you how to display the WFS data and integrate it further by allowing you to query layers.
 
 1. First we need to create a loading function for the WFS, since we limit ours to 100 features per call and the loading function needs to know that we want to carry on loading more features until none are left to load.
-
-	Add the following code below the definitions at the top which include the `var wmtsResolutions` etc.
-
+	
 	**CAUTION**: This function will continue making requests to the WFS until all features are loaded. This effectively removes the "sanity check" limit of 100 features per request.
-
+	
+	Add the following code below the definitions at the top after `var vtsExtent`:
 	```javascript
 	var loader = function(url, features, index, count, rcount) {
 		var xhr = new XMLHttpRequest();
@@ -36,7 +35,7 @@ While a WFS can be used to display data in a web map it is not designed to provi
 
 2. Next we need to set up the WFS source to display the data in our map.
 
-	Copy and paste the following above the `var basemap` section and we will explain the individual parts afterwards:
+	Copy and paste the following directly above the `var basemap` section and we will explain the individual parts afterwards:
 
 	```javascript
 	var wfsSource = new ol.source.Vector({
@@ -134,7 +133,9 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 #### You will need to start copying again from here
 
-3. We define the WFS layer (not the source as this was done above) by adding the following below the `var wfsSource` section:
+3. Next we define the WFS layer (not the source as this was done above)
+
+	Add the following below the `var wfsSource` section:
 	```javascript
 	var wfs = new ol.layer.Vector({
 		source: wfsSource,
