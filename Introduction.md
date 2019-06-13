@@ -1,6 +1,6 @@
 ## Before you start
 
-You will need to download the GitHub repository to your computer and unzip it to a location where you can edit the resulting files.
+You will need to download the [GitHub repository](https://github.com/OrdnanceSurvey/DOMM_workshop_180619/) to your computer (or go straight to the downloadable file [here](https://github.com/OrdnanceSurvey/DOMM_workshop_180619/archive/master.zip)) and unzip it to a location where you can edit the resulting files.
 
 <details><summary>Click to show the current folder/file structure</summary>
 <p>
