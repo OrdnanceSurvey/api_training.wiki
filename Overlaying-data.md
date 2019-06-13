@@ -15,7 +15,7 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	```
 	This defines our source as a WMS provided by DEFRA. As you can see the configuration is minimal (hence why we chose it) and requires merely the URL and the Layer(s) we want to view.
 
-2. Immediately following the source information add:
+2. Immediately following `var defraSource` information add:
 	```javascript
 	var defra = new ol.layer.Tile({
 		source: defraSource,
