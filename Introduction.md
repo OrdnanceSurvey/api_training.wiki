@@ -43,6 +43,8 @@ While you can edit the `template.html` file directly for the workshop we would r
 
 If at any point you want to start from the beginning simply re-download the GitHub repository again and start from scratch.
 
+Here's a reminder that clicking on `template.html` at the bottom of each section will show you the content of your **working** file at this stage. If you become stuck or your code stops working, simply copy and paste the displayed content into your working file (replacing its contents) and you are good to continue.
+
 <details><summary>template.html</summary>
 <p>
 
