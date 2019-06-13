@@ -62,7 +62,9 @@ For our use case we are going to restrict the rendering of our features to only 
 		* if the layer is a water layer, then
 			* paint it blue
 
-2. Save your working file and reload it in your browser. You should now only see bright blue water courses and bright green buildings showing from the VTS.
+2. Save your working file and reload it in your browser.
+
+	You should now only see bright blue water courses and bright green buildings showing from the VTS.
 
 	In essence you have highlighted specific features to stand out in relation to the underlying basemap and the environmental data.
 	
