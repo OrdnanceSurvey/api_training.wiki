@@ -69,12 +69,14 @@ As an additional bonus we are going to query the data now. We are going to use a
 
 	*
 		```javascript
-		select = new ol.interaction.Select();
+		select = new ol.interaction.Select({
+			layers: [wfs]
+		});
 		select.on('select', featureSelected);
 		map.addInteraction(select);
 		var selection = false;
 		```
-		OpenLayers supports selecting of rendered features. This means we don't have to make another call to the service to get the feature information, but instead can gather the information from the data received when we requested the features the first time.
+		OpenLayers supports selecting of rendered features. This means we don't have to make another call to the service to get the feature information, but instead can gather the information from the data received when we requested the features the first time. We are restricting selection to the `wfs` layer only since the VTS layer can also be used for this operation, but we are not interested in this one for the purpose of this tutorial.
 
 
 	*
@@ -436,7 +438,9 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 		var wfsinfo = document.getElementById('wfsinfo');
 		var wmsinfo = document.getElementById('wmsinfo');
 		
-		select = new ol.interaction.Select();
+		select = new ol.interaction.Select({
+			layers: [wfs]
+		});
 		select.on('select', featureSelected);
 		map.addInteraction(select);
 		var selection = false;
