@@ -1,14 +1,12 @@
 Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 
-1. Open your working file (`template.html` or the copy you have made of it) in a text editor.
+1. Open your **working file** (`template.html` or the copy you have made of it) in a text editor.
 
 	The file is currently a basic html frame with some pre-loaded javascript libraries.
 
-	While we don't use it actively in this workshop we have included jQuery and jQueryUI to enable basic interactions for those familiar with the library or style of coding.
-
 	OpenLayers (version 5.3.0) and the proj4js library provide the crucial mapping capabilities. The former will be our main mapping library, the latter is necessary to handle the British National Grid projection (EPSG:27700). You could also use Leaflet.js or other mapping libraries, but for this workshop we will focus on OpenLayers.
 
-	Our `main.js` file with some basic configurations and settings ensures all html files in the folder can share recurring configuration. The information contained within it could be placed directly into your html file instead. Take a look at this if you have the time, otherwise we will refer to it where we use elements out of it to make things clearer.
+	Our `main.js` file with some basic configurations and settings ensures all html files in the folder can share recurring configuration. The information contained within it could be placed directly into your html file instead. Take a closer look at this if you have the time, otherwise we will refer to it where we use elements out of it to make things clearer.
 
 2. Where you can see the main page content markers
 	```
@@ -97,19 +95,15 @@ Remember, if you need to see the full **working file** up until now, just click 
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
@@ -119,8 +113,6 @@ Remember, if you need to see the full **working file** up until now, just click 
 	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/main.js"></script>
