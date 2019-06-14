@@ -29,7 +29,7 @@ While a WFS can be used to display data in a web map it is not designed to provi
 	```
 	The loader takes into account the limits stated in our WFS documentation. This states that a maximum of 100 features are returned with each request (`rcount`) and that we can ask for a maximum of 100 features as well (`count`). Further, we can define a `startIndex` parameter on our request to give the position of the first feature of our batch of returned features (`index`).
 
-	The loader therefore keeps making another call, incrementing the `index` and only stops once the returned number of rows is less than the requested number of rows - i.e. we hit the end of our list of features.
+	The loader therefore keeps making another call, incrementing the `index` by the `count` (i.e. 100) and only stops once the returned number of rows is less than the requested number of rows - i.e. we hit the end of our list of features.
 
 	This loader is a very basic way of looping the loading and there are more efficient end effective methods available. Once again, these methods go beyond the scope of an introductory workshop though and will depend on the specific use case of an application.
 
@@ -158,6 +158,8 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at inefficient scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes.
 
+	Defining the minimum and maximum resolutions also acts as a safeguard against us loading thousands of features at a time and running through our premium data allowance on the service as a result. Remember - we have removed the 100 features limit and will be making calls until all features in our view extent are loaded. If this view extent happens to be all of GB, we would hit our hard service limit at `100 features x 50,000 requests = 5,000,000` features. The layer we are utilising for this demo holds nearly 120 million features.
+
 4. Finally we need to make sure our `var map` section now looks like this:
 
 	```javascript
@@ -194,19 +196,15 @@ You will now see the VTS layers appear for all reasonable OpenData zoom levels a
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
@@ -216,8 +214,6 @@ You will now see the VTS layers appear for all reasonable OpenData zoom levels a
 	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
