@@ -4,7 +4,8 @@ You will need to download the [GitHub repository](https://github.com/OrdnanceSur
 
 <details><summary>Click to show the current folder/file structure</summary>
 <p>
-(**italics** denotes a folder):
+
+(*italics* denote a folder):
 
 * *common*
 	* *lib*
