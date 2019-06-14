@@ -21,12 +21,13 @@ You will need to download the [GitHub repository](https://github.com/OrdnanceSur
 	* main.js
 * README.md
 * complete.html
+* places_integration.html
 * template.html
 * vts.html
 * wfs_display.html
 * wmts.html
 
-The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop.
+The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop. `places_integration.html` shows a possible solution to the [[Further Thoughts]] ideas, but is intended as a rough and ready example only.
 
 </p></details>
 
