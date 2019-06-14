@@ -170,11 +170,11 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		body {
@@ -216,10 +216,6 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			background-color: #f5f5f5;
 		}
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
@@ -237,8 +233,6 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	</div>
 	<!-- End of main page content -->
 
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
