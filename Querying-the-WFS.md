@@ -129,7 +129,7 @@ As an additional bonus we are going to query the data now. We are going to use a
 				selection = true;
 				wfsinfo.classList.remove('hidden');
 				const feature = event.selected[0];
-				let table = '<table><tr><th>Property</th><th>Value</th></ht></tr>';
+				let table = '<table><tr><th>Property</th><th>Value</th></tr>';
 				feature.getKeys().forEach(key => {
 					const value = feature.get(key);
 					if(typeof value === 'string') {
@@ -479,7 +479,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				selection = true;
 				wfsinfo.classList.remove('hidden');
 				const feature = event.selected[0];
-				let table = '<table><tr><th>Property</th><th>Value</th></ht></tr>';
+				let table = '<table><tr><th>Property</th><th>Value</th></tr>';
 				feature.getKeys().forEach(key => {
 					const value = feature.get(key);
 					if(typeof value === 'string') {
