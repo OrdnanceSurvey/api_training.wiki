@@ -27,8 +27,8 @@ Select as appropriate depending on whether you
 
 1. Go to [OS Data Hub](https://osdatahub.os.uk)
 2. Click register
-3. Use the email address you used to sign up for the workshop event
-4. Follow the prompts until you see the OS Data Hub Dashboard
+3. If you have received an invitation to the OS Data Hub use the email address you received this on
+4. Follow the prompts to complete the registration until you see the OS Data Hub Dashboard
 5. Click on `API projects`
 6. Click on `Create a new project`
 7. Enter a suitable name for your project (this is only visible on the project view)
