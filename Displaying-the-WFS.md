@@ -91,7 +91,7 @@ We use the format of GeoJSON as opposed to the native WFS. The WFS format defaul
 		var url = config.urls.wfs +
 		'?key='+ config.keys.datahub +
 		'&service=WFS' +
-    '&version=2.0.0' +
+		'&version=2.0.0' +
 		'&request=GetFeature' +
 		'&typeNames=Topography_TopographicArea' +
 		'&outputFormat=GEOJSON' +
@@ -340,7 +340,7 @@ You will now see the VTS layers appear for all reasonable OpenData zoom levels a
 				var url = config.urls.wfs +
 				'?key='+ config.keys.datahub +
 				'&service=WFS' +
-        '&version=2.0.0' +
+				'&version=2.0.0' +
 				'&request=GetFeature' +
 				'&typeNames=Topography_TopographicArea' +
 				'&outputFormat=GEOJSON' +

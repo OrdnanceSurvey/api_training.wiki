@@ -359,7 +359,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				var url = config.urls.wfs +
 				'?key='+ config.keys.datahub +
 				'&service=WFS' +
-        '&version=2.0.0' +
+				'&version=2.0.0' +
 				'&request=GetFeature' +
 				'&typeNames=Topography_TopographicArea' +
 				'&outputFormat=GEOJSON' +
