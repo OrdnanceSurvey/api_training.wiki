@@ -46,7 +46,7 @@ While a WFS can be used to display data in a web map it is not designed to provi
 			var url = config.urls.wfs +
 			'?key='+ config.keys.datahub +
 			'&service=WFS' +
-      '&version=2.0.0' +
+			'&version=2.0.0' +
 			'&request=GetFeature' +
 			'&typeNames=Topography_TopographicArea' +
 			'&outputFormat=GEOJSON' +
