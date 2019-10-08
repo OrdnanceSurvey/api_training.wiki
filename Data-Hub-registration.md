@@ -12,9 +12,7 @@ Select as appropriate depending on whether you
 7. In the following window add the three APIs (VTS, WFS, WMTS) to the project
 8. Copy the API Key for your project
 9. Open the file `main.js` in a text editor
-	
 	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
-
 10. Paste the key where it says `PLACEHOLDER` in the following line
 	```
 	"datahub": "PLACEHOLDER",
@@ -38,7 +36,6 @@ Select as appropriate depending on whether you
 9. In the following window add the three APIs (VTS, WFS, WMTS) to the project
 10. Copy the API Key for your project
 11. Open the file `main.js` in a text editor
-	
 	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
 12. Paste the key where it says `PLACEHOLDER` in the following line
 	```

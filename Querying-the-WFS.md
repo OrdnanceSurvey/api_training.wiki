@@ -69,14 +69,12 @@ As an additional bonus we are going to query the data now. We are going to use a
 
 	*
 		```javascript
-		select = new ol.interaction.Select({
-			layers: [wfs]
-		});
+		select = new ol.interaction.Select();
 		select.on('select', featureSelected);
 		map.addInteraction(select);
 		var selection = false;
 		```
-		OpenLayers supports selecting of rendered features. This means we don't have to make another call to the service to get the feature information, but instead can gather the information from the data received when we requested the features the first time. We are restricting selection to the `wfs` layer only since the VTS layer can also be used for this operation, but we are not interested in this one for the purpose of this tutorial.
+		OpenLayers supports selecting of rendered features. This means we don't have to make another call to the service to get the feature information, but instead can gather the information from the data received when we requested the features the first time.
 
 
 	*
@@ -131,7 +129,7 @@ As an additional bonus we are going to query the data now. We are going to use a
 				selection = true;
 				wfsinfo.classList.remove('hidden');
 				const feature = event.selected[0];
-				let table = '<table><tr><th>Property</th><th>Value</th></tr>';
+				let table = '<table><tr><th>Property</th><th>Value</th></ht></tr>';
 				feature.getKeys().forEach(key => {
 					const value = feature.get(key);
 					if(typeof value === 'string') {
@@ -172,11 +170,11 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description" />
-	<meta name="author" content="Template Author" />
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css" />
+	<link rel="stylesheet" href="common/main.css">
 	
 	<style type="text/css">
 		body {
@@ -218,6 +216,10 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			background-color: #f5f5f5;
 		}
 	</style>
+
+	<script type="text/javascript">
+		
+	</script>
   
 </head>
 
@@ -235,6 +237,8 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	</div>
 	<!-- End of main page content -->
 
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
@@ -355,8 +359,9 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				var url = config.urls.wfs +
 				'?key='+ config.keys.datahub +
 				'&service=WFS' +
+        '&version=2.0.0' +
 				'&request=GetFeature' +
-				'&typeNames=TopographicArea' +
+				'&typeNames=Topography_TopographicArea' +
 				'&outputFormat=GEOJSON' +
 				'&srsname=EPSG:27700' +
 				'&filter=' + encodeURI('<Filter xmlns="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">\
@@ -438,9 +443,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 		var wfsinfo = document.getElementById('wfsinfo');
 		var wmsinfo = document.getElementById('wmsinfo');
 		
-		select = new ol.interaction.Select({
-			layers: [wfs]
-		});
+		select = new ol.interaction.Select();
 		select.on('select', featureSelected);
 		map.addInteraction(select);
 		var selection = false;
@@ -483,7 +486,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				selection = true;
 				wfsinfo.classList.remove('hidden');
 				const feature = event.selected[0];
-				let table = '<table><tr><th>Property</th><th>Value</th></tr>';
+				let table = '<table><tr><th>Property</th><th>Value</th></ht></tr>';
 				feature.getKeys().forEach(key => {
 					const value = feature.get(key);
 					if(typeof value === 'string') {

@@ -15,7 +15,7 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	```
 	This defines our source as a WMS provided by DEFRA. As you can see the configuration is minimal (hence why we chose it) and requires merely the URL and the Layer(s) we want to view.
 
-2. Immediately following the `var defraSource` section add:
+2. Immediately following `var defraSource` information add:
 	```javascript
 	var defra = new ol.layer.Tile({
 		source: defraSource,
@@ -24,7 +24,7 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	```
 	This sets the source of the layer to the WMS we have defined and sets the whole layer transparent so we can see the underlying basemap. Have a play with the opacity value (range from 0 - 1) if you fancy.
 
-3. Finally go to the `layers` section in the `var map` definition and make sure it reads (Top Tip: watch the commas):
+3. Finally go to the `layers` section in the `map` definition and make sure it reads (Top Tip: watch the commas):
 	```javascript
 	layers: [
 		basemap,
@@ -49,16 +49,20 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description" />
-	<meta name="author" content="Template Author" />
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css" />
+	<link rel="stylesheet" href="common/main.css">
 	
 	<style type="text/css">
 		
 	</style>
 
+	<script type="text/javascript">
+		
+	</script>
+  
 </head>
 
 <body>
@@ -67,6 +71,8 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/main.js"></script>

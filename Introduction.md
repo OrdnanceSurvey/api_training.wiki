@@ -4,14 +4,15 @@ You will need to download the [GitHub repository](https://github.com/OrdnanceSur
 
 <details><summary>Click to show the current folder/file structure</summary>
 <p>
-
-(*italics* denote a folder):
+(**italics** denotes a folder):
 
 * *common*
 	* *lib*
 		* *ol-mapbox-style*
 			* LICENSE
 			* olms.js
+		* jquery-3.4.1.min.js
+		* jquery-ui.min.js
 		* ol.js
 		* proj4.js
 	* *styles*
@@ -21,13 +22,12 @@ You will need to download the [GitHub repository](https://github.com/OrdnanceSur
 	* main.js
 * README.md
 * complete.html
-* places_integration.html
 * template.html
 * vts.html
 * wfs_display.html
 * wmts.html
 
-The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop. `places_integration.html` shows a possible solution to the [[Further Thoughts]] ideas, but is intended as a rough and ready example only.
+The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop.
 
 </p></details>
 
@@ -56,16 +56,20 @@ Here's a reminder that clicking on `template.html` at the bottom of each section
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description" />
-	<meta name="author" content="Template Author" />
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css" />
+	<link rel="stylesheet" href="common/main.css">
 	
 	<style type="text/css">
 		
 	</style>
 
+	<script type="text/javascript">
+		
+	</script>
+  
 </head>
 
 <body>
@@ -74,6 +78,8 @@ Here's a reminder that clicking on `template.html` at the bottom of each section
 	
 	<!-- End of main page content -->
 
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/main.js"></script>

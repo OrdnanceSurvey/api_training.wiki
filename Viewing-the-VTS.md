@@ -99,16 +99,20 @@ In short:
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description" />
-	<meta name="author" content="Template Author" />
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css" />
+	<link rel="stylesheet" href="common/main.css">
 	
 	<style type="text/css">
 		
 	</style>
 
+	<script type="text/javascript">
+		
+	</script>
+  
 </head>
 
 <body>
@@ -117,6 +121,8 @@ In short:
 	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
@@ -250,15 +256,19 @@ One of the main benefits of the VTS is the ability to create your own unique sty
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description" />
-	<meta name="author" content="Template Author" />
+	<meta name="description" content="Template Description">
+	<meta name="author" content="Template Author">
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css" />
+	<link rel="stylesheet" href="common/main.css">
 	
 	<style type="text/css">
 		
 	</style>
+
+	<script type="text/javascript">
+		
+	</script>
   
 </head>
 
@@ -268,6 +278,8 @@ One of the main benefits of the VTS is the ability to create your own unique sty
 	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 
+	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
+	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
