@@ -1,4 +1,16 @@
+## What is this about?
+
+[Ordnance Survey](https://os.uk) publish a range of Application Programming Interfaces (APIs) allowing easy access to our data without the need to manage the data itself. The services available are a mix of Open Geospatial Consortium (OGC) compliant services and RESTful APIs. You can view a description and further information about all of our services on the [OS Data Hub](https://osdatahub.os.uk). _(OS Places API will be available on this from the start of 2021.)_
+
+This tutorial will provide you with a code based introduction to using the OS APIs. The imaginary use case we will be basing this on is that of an insurance assessor evaluating flood risk for building insurance purposes.
+
+We are assuming that the assessor wants to view a backdrop map with flood risk data overlaid and buildings as well as water courses easily identifiable. The ability to query a building for further information provides the crucial link to existing insurance databases.
+
+_All flood risk data used in this tutorial is real, though we are using it purely to demonstrate the technical implementation of the APIs, it is not necessarily the appropriate data to use for this particular task._
+
 ## Before you start
+
+You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use. If you are already familiar with the use of Integrated Development Environments (IDEs) or dedicated code editors, then feel free to use them. If you are not, stick with simplicity for now.
 
 1. Download the [GitHub repository](https://github.com/OrdnanceSurvey/api_training/) to your computer (or go straight to the downloadable file [here](https://github.com/OrdnanceSurvey/api_training/archive/master.zip)) 
 2. Unzip the downloaded files to a location where you can edit them (anywhere on your local hard drive will be fine, try to avoid a OneDrive folder if you can)
@@ -36,8 +48,6 @@
 `places_integration.html` shows an example of how to integrate the OS Places API and OS Names API with other services. Head to the last page in this tutorial to see a challenge based around this.
 
 </p></details>
-
-You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use. If you are already familiar with the use of Integrated Development Environments (IDEs) or dedicated code editors, then feel free to use them. If you are not, stick with simplicity for now.
 
 The workshop has been developed and tested using **Google Chrome** to view the results. We would recommend you using the same browser. 
 
