@@ -170,11 +170,11 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		body {
@@ -216,17 +216,14 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			background-color: #f5f5f5;
 		}
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
 <body>
 
 	<!-- Add main page content here -->
-	<div id="map" class="map"></div>
+  
+  <div id="map" class="map"></div>
 	<div id="info" class="info hidden">
 		<button class="close" onclick="closeModal()">X</button>
 		<div id="coords" class="coords"></div>
@@ -235,10 +232,9 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 		<h2>Building details</h2>
 		<div id="wfsinfo" class="wfsinfo"></div>
 	</div>
+	
 	<!-- End of main page content -->
-
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
+	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
@@ -247,43 +243,67 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 	<!-- Begin of Main Map creation scripts -->
 	<script type="text/javascript">
 		var projection = bng;
+		var extent = projection.getExtent();
+		var map;
 		var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
 		var wmtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
-		var vtsResolutions = [39051.31776841338,19525.65888420669,9762.829442103344,4881.414721051672,2440.707360525836,1220.353680262918,610.176840131459,305.0884200657295,152.54421003286475,76.27210501643238,38.13605250821619,19.068026254108094,9.534013127054047,4.767006563527024,2.383503281763512,1.191751640881756,0.595875820440878,0.297937910220439,0.1489689551102195,0.07448447755510974];
-		var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
-		var vtsOrigin = [-9597137.348713825,4470073.533885086];
-		var tiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
-		var vtsExtent = [5517.69000000041,5177.230000000447,655672.1661999999,1220308.960000001];
+		var vtsResolutions = [3584,1792,896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
+		var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+		var vtsOrigin = [-238375,1376256];
+		var vtsTiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
+		var vtsExtent = [-238375,0,900000,1376256];
+    var requests = new Array();
 		
-		var loader = function(url, features, index, count, rcount) {
-			var xhr = new XMLHttpRequest();
-			 xhr.open('GET', url + '&count=' + count + '&startIndex=' + index);
-			 var onError = function() {
-				features.removeLoadedExtent(extent);
-			 }
-			 xhr.onerror = onError;
-			 xhr.onload = function() {
-			   if (xhr.status == 200) {
-					rcount = JSON.parse(xhr.responseText).features.length;
-					features.addFeatures(features.getFormat().readFeatures(xhr.responseText));
-					if (rcount == count) {
-						loader(url, features, index+count, count, rcount);
-					}
-			   } else {
-				 onError();
-			   }
-			 }
-			 xhr.send();
+    function fetchWFS(url,features) {
+      var http = new XMLHttpRequest();
+      http.open("GET", url, true);
+      http.onreadystatechange = function()
+      {
+        if (http.readyState == 4 && http.status == 200)
+        {
+          var tmp_feature=features.getFormat().readFeatures(http.responseText);
+          var length=tmp_feature.length;
+          for(var cntr=0; cntr<length; cntr++) {
+             tmp_feature[cntr].id_=tmp_feature[cntr].get('TOID');
+          }
+          features.addFeatures(tmp_feature); 
+        }
+      };
+      http.send(null);
+    }
+    
+		var wfsLoader = function(url, features) {
+        var count = 100;
+        var xhr = new XMLHttpRequest();
+         xhr.open('GET', url + '&resultType=hits');
+         var onError = function() {
+          console.log('Not even close')
+          features.removeLoadedExtent(extent);
+         }
+         xhr.onerror = onError;
+         xhr.onload = function() {
+          if (xhr.readyState == 4 && xhr.status == 200) {
+            var hits = JSON.parse(xhr.responseText).numberMatched;
+            var index = 0;
+            while (index < hits) {
+              requests.push(new fetchWFS(url + '&count=' + count + '&startIndex=' + index,features));
+              index = index + count
+            }
+          } else {
+            onError();
+          }
+        }
+        xhr.send();
 		};
-		
+    
 		xmlhttp=new XMLHttpRequest();
 		xmlhttp.open("GET", config.urls.vts+'/resources/styles?key='+config.keys.datahub, false);
 		xmlhttp.send();
 		var style = JSON.parse(xmlhttp.responseText);
-		
-		var vtssource = new ol.source.VectorTile({
+    
+    var vtsSource = new ol.source.VectorTile({
 			format: new ol.format.MVT(),
-			url: tiles + '?key=' + config.keys.datahub,
+			url: vtsTiles + '?key=' + config.keys.datahub,
 			attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
 			projection: projection,
 			tileGrid: new ol.tilegrid.TileGrid({
@@ -295,49 +315,70 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 		});
 		
 		var vts = new ol.layer.VectorTile({
-			maxResolution: 2440.707360525836,
-			minResolution: 1.191751640881756,
-			source: vtssource
+			maxResolution: 3584,
+			minResolution: 1.75,
+			source: vtsSource
 		});
-		
-		style.layers.forEach(layer => {
+    
+    style.layers.forEach(layer => {
 			// ol-mapbox-style doesn't like the 0 opacity for the icon colours, so we replace them here
 			if(layer.paint && layer.paint['icon-color']) {
 				layer.paint['icon-color'] = layer.paint['icon-color'].replace(',0)', ',1)');
 			};
-			if (layer['source-layer'] != 'district_buildings' &&
-			layer['source-layer'] != 'local_buildings' &&
-			layer['source-layer'] != 'surfacewater (National)' &&
-			layer['source-layer'] != 'surfacewater (Regional)' &&
-			layer['source-layer'] != 'surfacewater (Local)' &&
-			layer['source-layer'] != 'foreshore' &&
-			layer['source-layer'] != 'waterlines (National)' &&
-			layer['source-layer'] != 'waterlines (Regional)' &&
-			layer['source-layer'] != 'waterlines (District)' &&
-			layer['source-layer'] != 'waterlines (Local)') {
-				delete style.layers[style.layers.indexOf(layer)];
-			} else {
-				if(layer['source-layer'] == 'district_buildings' ||
-				layer['source-layer'] == 'local_buildings') {
-					if(layer.paint && layer.paint['fill-color']) {
-						layer.paint['fill-color'] = '#00FF00';
-					}
-				}
-				if(layer['source-layer'] == 'surfacewater (National)' ||
-				layer['source-layer'] == 'surfacewater (Regional)' ||
-				layer['source-layer'] == 'surfacewater (Local)') {
-					if(layer.paint && layer.paint['fill-color']) {
-						layer.paint['fill-color'] = '#00FFFF';
-					}
-				}
-			}
+      var l = layer['id'];
+      if (l != 'OS/District_buildings/1' &&
+      l != 'OS/Local_buildings/1' &&
+      l != 'OS/TopographicArea_2/Building/1' &&
+      l != 'OS/TopographicArea_1/Building/1' &&
+      l != 'OS/Surfacewater/Local' &&
+      l != 'OS/Surfacewater/National/1' &&
+      l != 'OS/Surfacewater/Regional/1' &&
+      l != 'OS/TopographicArea_1/Tidal Water' &&
+      l != 'OS/TopographicArea_1/Inland Water' &&
+      l != 'OS/TopographicArea_1/Foreshore' &&
+      l != 'OS/Foreshore/1' &&
+      l != 'OS/Waterlines/District' &&
+      l != 'OS/Waterlines/Local' &&
+      l != 'OS/Waterlines/Local_1' &&
+      l != 'OS/Waterlines/National' &&
+      l != 'OS/Waterlines/Regional' &&
+      l != 'OS/Waterlines/Regional_1' &&
+      l != 'OS/Waterlines/MHW_1' &&
+      l != 'OS/Waterlines/MLW' &&
+      l != 'OS/Waterlines/MLW_1' &&
+      l != 'OS/TopographicLine/Mean High Water' &&
+      l != 'OS/TopographicLine/Mean Low Water' &&
+      l != 'OS/TopographicLine/Inland water Line' &&
+      l != 'OS/Waterlines/MLW_1' &&
+      l != 'OS/Waterlines/MHW') {
+        delete style.layers[style.layers.indexOf(layer)];
+      } else {
+        if(l == 'OS/District_buildings/1' ||
+          l == 'OS/Local_buildings/1' ||
+          l == 'OS/TopographicArea_2/Building/1' ||
+          l == 'OS/TopographicArea_1/Building/1') {
+          if(layer.paint && layer.paint['fill-color']) {
+            layer.paint['fill-color'] = '#000000';
+          }
+        }
+        if(l == 'OS/Surfacewater/Local' ||
+          l == 'OS/Surfacewater/National/1' ||
+          l == 'OS/Surfacewater/Regional/1' ||
+          l == 'OS/TopographicArea_1/Tidal Water' ||
+          l == 'OS/TopographicArea_1/Inland Water' ||
+          l == 'OS/TopographicArea_1/Foreshore') {
+          if(layer.paint && layer.paint['fill-color']) {
+            layer.paint['fill-color'] = '#00FFFF';
+          }
+        }
+      }
 		});
 		style.layers = style.layers.filter(function (el) {
 			return el != null;
 		});
-		
+    
 		var styleFn = olms.stylefunction(vts, style, 'esri', vtsResolutions);
-		
+    
 		var defraSource = new ol.source.TileWMS({
 			attributions: '&copy; <a href="https://environment.data.gov.uk">DEFRA</a>',
 			url: 'https://environment.data.gov.uk/spatialdata/risk-of-flooding-from-multiple-sources-risk-band/wms',
@@ -350,45 +391,42 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			source: defraSource,
 			opacity: 0.75
 		});
-		
-		var wfsSource = new ol.source.Vector({
+    
+    var wfsSource = new ol.source.Vector({
 			format: new ol.format.GeoJSON({
 				dataProjection: 'EPSG:27700'
 			}),
 			loader: function(extent, resolution, projection) {
-				var url = config.urls.wfs +
+				 var url = config.urls.wfs +
 				'?key='+ config.keys.datahub +
 				'&service=WFS' +
-				'&version=2.0.0' +
+        '&version=2.0.0' +
 				'&request=GetFeature' +
 				'&typeNames=Topography_TopographicArea' +
 				'&outputFormat=GEOJSON' +
 				'&srsname=EPSG:27700' +
 				'&filter=' + encodeURI('<Filter xmlns="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">\
 					<And>\
-						<PropertyIsEqualTo>\
+						<BBOX>\
+							<PropertyName>SHAPE</PropertyName>\
+							<gml:Box xmlns:gml="http://www.opengis.net/gml" srsName="EPSG:27700">\
+                <gml:coordinates decimal="." cs="," ts=",">\
+								'+extent[0]+','+extent[1]+' '+extent[2]+','+extent[3]+'\
+                </gml:coordinates>\
+							</gml:Box>\
+						</BBOX>\
+            <PropertyIsEqualTo>\
 							<PropertyName>DescriptiveGroup</PropertyName>\
 							<Literal>Building</Literal>\
 						</PropertyIsEqualTo>\
-						<BBOX>\
-							<ValueReference>Shape</ValueReference>\
-							<gml:Envelope>\
-								<gml:lowerCorner>'+extent[1]+' '+extent[0]+'</gml:lowerCorner>\
-								<gml:upperCorner>'+extent[3]+' '+extent[2]+'</gml:upperCorner>\
-							</gml:Envelope>\
-						</BBOX>\
 					</And>\
 				</Filter>');
 				var features = wfsSource;
-				wfsSource.clear();
-				var index = 0;
-				var count = 100;
-				var rcount = 0;
-				loader(url, wfsSource, index, count, rcount);
+				wfsLoader(url, wfsSource);
 			},
-			strategy: ol.loadingstrategy.bbox,
-			updateWhileInteracting: true
-		});
+      strategy: ol.loadingstrategy.bbox,
+      updateWhileInteracting: true
+    })
 		
 		var wfs = new ol.layer.Vector({
 			source: wfsSource,
@@ -404,7 +442,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			maxResolution: 0.875,
 			minResolution: 0.109375
 		});
-		
+    
 		var basemap = new ol.layer.Tile({
 			source: new ol.source.WMTS({
 				attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
@@ -422,12 +460,12 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			})
 		});
 		
-		var map = new ol.Map({
+		map = new ol.Map({
 			layers: [
 				basemap,
 				defra,
 				vts,
-				wfs
+        wfs
 			],
 			target: 'map',
 			view: new ol.View({
@@ -437,13 +475,15 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			zoom: 9
 			})
 		});
-		
-		var details = document.getElementById('info');
+    
+    var details = document.getElementById('info');
 		var coords = document.getElementById('coords');
 		var wfsinfo = document.getElementById('wfsinfo');
 		var wmsinfo = document.getElementById('wmsinfo');
 		
-		select = new ol.interaction.Select();
+		select = new ol.interaction.Select({
+			layers: [wfs]
+		});
 		select.on('select', featureSelected);
 		map.addInteraction(select);
 		var selection = false;
@@ -460,7 +500,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				}
 			}
 		});
-		
+
 		function wmsSelected(event) {
 			wmsinfo.innerHTML = '';
 			var viewResolution = /** @type {number} */ (map.getView().getResolution());
@@ -486,7 +526,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 				selection = true;
 				wfsinfo.classList.remove('hidden');
 				const feature = event.selected[0];
-				let table = '<table><tr><th>Property</th><th>Value</th></ht></tr>';
+				let table = '<table><tr><th>Property</th><th>Value</th></tr>';
 				feature.getKeys().forEach(key => {
 					const value = feature.get(key);
 					if(typeof value === 'string') {
@@ -502,7 +542,6 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 			select.getFeatures().clear();
 			document.getElementById('info').classList.add('hidden');
 		};
-		
 	</script>
 	<!-- End of Main Map creation scripts -->
   
