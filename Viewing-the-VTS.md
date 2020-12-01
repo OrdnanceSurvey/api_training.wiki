@@ -158,7 +158,7 @@ In short:
 		});
 		
 		var vts = new ol.layer.VectorTile({
-			maxResolution: 3584,
+			maxResolution: 448,
 			minResolution: 1.75,
 			source: vtsSource
 		});
@@ -313,7 +313,7 @@ One of the main benefits of the VTS is the ability to create your own unique sty
 		});
 		
 		var vts = new ol.layer.VectorTile({
-			maxResolution: 3584,
+			maxResolution: 448,
 			minResolution: 1.75,
 			source: vtsSource
 		});
