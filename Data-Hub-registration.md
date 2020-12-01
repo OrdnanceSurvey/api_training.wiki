@@ -1,6 +1,6 @@
-Select as appropriate depending on whether you
+This workshop makes use of Open Data (free) and Premium Data (chargeable) datasets within the APIs. In order to follow the workshop you will require a valid API key for the OS Data Hub. Please select from the following as appropriate:
 
-<details><summary>have an active account on the OS Data Hub</summary>
+<details><summary>You have an active account on the OS Data Hub</summary>
 <p>
 
 1. Go to [OS Data Hub](https://osdatahub.os.uk)
@@ -8,38 +8,41 @@ Select as appropriate depending on whether you
 3. Click on `API projects`
 4. Click on `Create a new project`
 5. Enter a suitable name for your project (this is only visible on the project view)
-6. Click on `Add API`
-7. In the following window add the three APIs (VTS, WFS, WMTS) to the project
-8. Copy the API Key for your project
-9. Open the file `main.js` in a text editor
+6. Set your project to `development mode` by clicking the relevant link near the project name
+7. Click on `Add API`
+8. In the following window add all APIs (VTS, WFS, WMTS, Names, Linked Identifiers) to the project
+9. Copy the API Key for your project
+10. Open the file `main.js` in a text editor
 	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
-10. Paste the key where it says `PLACEHOLDER` in the following line
+11. Paste the key where it says `PLACEHOLDER` in the following lines
 	```
 	"datahub": "PLACEHOLDER",
+	"names": "PLACEHOLDER",
 	```
-11. Save the file
+12. Save the file
 
 </p>
 </details>
 
-<details><summary>DO NOT have an active account on the OS Data Hub</summary>
+<details><summary>You DO NOT have an active account on the OS Data Hub</summary>
 <p>
 
 1. Go to [OS Data Hub](https://osdatahub.os.uk)
 2. Click register
-3. If you have received an invitation to the OS Data Hub use the email address you received this on
-4. Follow the prompts to complete the registration until you see the OS Data Hub Dashboard
-5. Click on `API projects`
-6. Click on `Create a new project`
-7. Enter a suitable name for your project (this is only visible on the project view)
+3. Follow the prompts to complete the registration until you see the OS Data Hub Dashboard
+4. Click on `API projects`
+5. Click on `Create a new project`
+6. Enter a suitable name for your project (this is only visible on the project view)
+7. Set your project to `development mode` by clicking the relevant link near the project name
 8. Click on `Add API`
-9. In the following window add the three APIs (VTS, WFS, WMTS) to the project
+9. In the following window add all APIs (VTS, WFS, WMTS, Names, Linked Identifiers) to the project
 10. Copy the API Key for your project
 11. Open the file `main.js` in a text editor
 	The file is found in the `common` folder and is the only javascript file in the folder in case you cannot see file extensions
-12. Paste the key where it says `PLACEHOLDER` in the following line
+12. Paste the key where it says `PLACEHOLDER` in the following lines
 	```
 	"datahub": "PLACEHOLDER",
+	"names": "PLACEHOLDER",
 	```
 13. Save the file
 
