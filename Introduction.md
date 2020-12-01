@@ -1,6 +1,7 @@
 ## Before you start
 
-You will need to download the [GitHub repository](https://github.com/OrdnanceSurvey/os-data-hub_introduction/) to your computer (or go straight to the downloadable file [here](https://github.com/OrdnanceSurvey/os-data-hub_introduction/archive/master.zip)) and unzip it to a location where you can edit the resulting files.
+1. Download the [GitHub repository](https://github.com/OrdnanceSurvey/api_training/) to your computer (or go straight to the downloadable file [here](https://github.com/OrdnanceSurvey/api_training/archive/master.zip)) 
+2. Unzip the downloaded files to a location where you can edit them (anywhere on your local hard drive will be fine, try to avoid a OneDrive folder if you can)
 
 <details><summary>Click to show the current folder/file structure</summary>
 <p>
@@ -26,12 +27,17 @@ You will need to download the [GitHub repository](https://github.com/OrdnanceSur
 * vts.html
 * wfs_display.html
 * wmts.html
+* places_integration.html
 
-The `vts.html`, `wfs_display.html` and `wmts.html` files are intended as samples of how the individual services can be used, with `complete.html` being the final demonstration produced by the workshop.
+`vts.html`, `wfs_display.html` and `wmts.html` show examples of how the services can be called in multiple ways. If you want to see this simply uncomment the commented code sections and comment out the existing ones. Use `/* */` to comment out whole blocks of code.
+
+`template.html` is your raw template to work with during this workshop. `complete.html` represents the final workshop output if all steps are followed correctly.
+
+`places_integration.html` shows an example of how to integrate the OS Places API and OS Names API with other services. Head to the last page in this tutorial to see a challenge based around this.
 
 </p></details>
 
-You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use.
+You will require a **text editor**. We recommend Notepad++ due to its small footprint and ease of use. If you are already familiar with the use of Integrated Development Environments (IDEs) or dedicated code editors, then feel free to use them. If you are not, stick with simplicity for now.
 
 The workshop has been developed and tested using **Google Chrome** to view the results. We would recommend you using the same browser. 
 
@@ -39,11 +45,11 @@ The workshop has been developed and tested using **Google Chrome** to view the r
 
 This guide will make extensive use of code snippets and the `template.html` file found in the main directory.
 
-While you can edit the `template.html` file directly for the workshop we would recommend making a copy and using this instead, keeping the original template file clean for another run through. Either way we are going to refer to your **working file** throughout the guide.
+While you can edit the `template.html` file directly for the workshop we recommend you make a copy and use this instead, keeping the original template file clean for another run through. Either way we are going to refer to your **working file** throughout the guide.
 
-If at any point you want to start from the beginning simply re-download the GitHub repository again and start from scratch.
+If at any point you need to start from the beginning, make another copy of the `template.html` file, or if things have gone totally wrong simply re-download the GitHub repository again and start from scratch.
 
-Here's a reminder that clicking on `template.html` at the bottom of each section will show you the content of your **working** file at this stage. If you become stuck or your code stops working, simply copy and paste the displayed content into your working file (replacing its contents) and you are good to continue.
+Here's a reminder that clicking on `template.html` at the bottom of each section will show you the content of your **working** file at this stage. If you become stuck or your code stops working, simply copy and paste the displayed content into your working file (replacing its entire contents) and you are back in step with the tutorial.
 
 <details><summary>template.html</summary>
 <p>
