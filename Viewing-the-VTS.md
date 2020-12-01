@@ -1,14 +1,16 @@
 Vector Tile Services are relatively new to the market compared to the more traditional OGC Web Services (e.g. WMS, WFS, WMTS).
 
 In short:
-* VTS typically renders quicker than WFS due to optimised data delivery methods and lack of server side processing
+* VTS typically renders quicker than WFS due to optimised data delivery methods and lack of server side processing/filtering/querying
 * VTS in terms of usability is very similar to client-side rendered and queried WFS
 * VTS will always load all of the features at the requested resolution/zoom level
 * VTS does not support server-side filtering, all filtering is achieved by the client
 * VTS can be styled quite easily to user needs
 
 1. Before we can use the VTS we need to add another library to the list of loaded libraries.
-
+	
+	Support for Vector Tiles varies across different mapping libraries. OpenLayers support is currently workable but not particularly good. It is good enough for our use case here, though if we wanted to build a service running primarily with VTS data, other libraries would be better suited. Take a look at the [OS API Examples](https://labs.os.uk/public/os-data-hub-examples/os-vector-tile-api/vts-3857-basic-map) for more examples on how to use the VTS.
+	
 	Between the following two libraries
 	```
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
@@ -18,22 +20,24 @@ In short:
 	```
 	<script type="text/javascript" src="common/lib/ol-mapbox-style/olms.js"></script>
 	```
-	This script is vital to allow us to render the VTS tiles in our client.
+	This script is vital to allow us to render the VTS tiles in our application using OpenLayers.
 
 2. Next we need to define a few variables that are crucial to the VTS service.
 
 	Add the following to the end of the list containing `var wmtsMatrixIds`:
 	```javascript
-	var vtsResolutions = [39051.31776841338,19525.65888420669,9762.829442103344,4881.414721051672,2440.707360525836,1220.353680262918,610.176840131459,305.0884200657295,152.54421003286475,76.27210501643238,38.13605250821619,19.068026254108094,9.534013127054047,4.767006563527024,2.383503281763512,1.191751640881756,0.595875820440878,0.297937910220439,0.1489689551102195,0.07448447755510974];
-	var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19];
-	var vtsOrigin = [-9597137.348713825,4470073.533885086];
-	var tiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
-	var vtsExtent = [5517.69000000041,5177.230000000447,655672.1661999999,1220308.960000001];
+	var vtsResolutions = [3584,1792,896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
+	var vtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+	var vtsOrigin = [-238375,1376256];
+	var vtsTiles =  config.urls.vts+'/tile/{z}/{y}/{x}.pbf';
+	var vtsExtent = [-238375,0,900000,1376256];
 	```
-	All of the variables we are setting are contained in the Service Capabilities document and could be loaded directly from it, but for ease of overview we define them explicitly. More information on this can be found in the Technical Service Documentation. For now this boils down to 20 zoom levels (0-19) with defined resolutions (each half of previous), a defined origin and extent as well as the tile url required to obtain the tiles.
+	All of the variables we are setting are contained in the Service Capabilities statement and could be loaded directly from it, but for ease of overview we define them explicitly. More information on this can be found in the Technical Service Documentation, including a link to the capabilities statement. For now this boils down to 20 zoom levels (0-19) with defined resolutions (each half of the previous), a defined origin and extent as well as the tile url required to obtain the tiles.
 
-3. Vector Tiles rely on a stylesheet being present on the client.
-
+3. Vector Tiles rely on a style being present and applied on the client.
+	
+	Think of Vector Tile styling a bit like "painting by numbers". Although we receive tiles, we still have to style the vector content of these tiles according to our wishes.
+	
 	Insert the following after `var vtsExtent`:
 	```javascript
 	xmlhttp=new XMLHttpRequest();
@@ -45,13 +49,13 @@ In short:
 
 	*Please note: We are using an inefficient and outdated loading method here. However, it works for our purpose and is one of the easiest to understand if you are not familiar with loading of external resources in javascript.*
 
-4. Now that we have the style we have to add the VTS source. OpenLayers readily supports Vector Tiles.
+4. Now that we have the style we have to add the VTS source. OpenLayers readily supports Vector Tiles as a source and thanks to the script we added earlier it also allows us to style them fairly well.
 
 	Copy and paste the following after the previous section (on a new line after `var style`):
 	```javascript
-	var vtssource = new ol.source.VectorTile({
+	var vtsSource = new ol.source.VectorTile({
 		format: new ol.format.MVT(),
-		url: tiles + '?key=' + config.keys.datahub,
+		url: vtsTiles + '?key=' + config.keys.datahub,
 		attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
 		projection: projection,
 		tileGrid: new ol.tilegrid.TileGrid({
@@ -64,17 +68,17 @@ In short:
 	```
 	Once again we are using the API key you have provided in common/main.js.
 	
-	You should also see the `tileSize` being defined as `[512,512]`. This information is obtained from the Capabilities response or can be loaded automatically.
+	You should also see the `tileSize` being defined as `[512,512]`. This information is obtained from the Capabilities response, technical documentation or can be loaded automatically.
 
 5. For the layer definition we copy and paste the following after the `var vtssource` we have just inserted:
 	```javascript
 	var vts = new ol.layer.VectorTile({
-		maxResolution: 2440.707360525836,
-		minResolution: 1.191751640881756,
-		source: vtssource
+		maxResolution: 448,
+		minResolution: 1.75,
+		source: vtsSource
 	});
 	```
-	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unnecessary amounts of information and while we zoom in we don't get information at the Premium levels which currently haven't been included in the VTS. The resolution values relate to the source.
+	Note we are restricting the viewing resolution for the layer. This ensures that while we are zoomed out we are not loading unnecessary amounts of information and while we zoom in we don't get information at the Premium levels which, although included in the VTS, will be handled by our WFS in this case. The resolution values relate to the source. Have a play with the values if you like and see how your map behaves.
 
 6. Add the VTS layer to your map by making sure the `layers` section in the `var map` definition looks like this (again, watch the commas):
 	```javascript
@@ -223,6 +227,8 @@ In short:
 9. Save the working file and reload the browser.
 
 	You will now see the VTS loading similar to the WMTS on top of the existing layers. The difference here is that the VTS data is vector data and not a flat image. As a result we can manipulate the style to suit our needs and even remove elements that we don't want or need.
+	
+	If you play around with the layer ordering in our `layers` section, you will notice that the order is important and the layers are drawn in sequence. So the first layer in the list ends up being the "lowest" layer on the map.
 
 10. We have one small item of housekeeping to carry out.
 
@@ -235,11 +241,11 @@ In short:
 		};
 	});
 	```
-	This will loop through all of our layer styles and replace the offending colour definitions.
+	This will loop through all of our layer styles and replace some offending colour definitions. If you don't do this the VTS will still display fine, you may get some odd colour artefacts though.
 	
 11. Save the working file and reload the page again to see the difference in styling.
 
-One of the main benefits of the VTS is the ability to create your own unique style for the data. You can use the stylesheet our client downloads using the "inefficient loader script" from earlier as a basis for your own styles. To use them simply ensure the styles are loaded into the style variable and are in the correct format.
+One of the main benefits of the VTS is the ability to create your own unique style for the data. You can use the stylesheet our client downloads using the "inefficient loader script" from earlier as a basis for your own styles. To use them simply ensure the styles are loaded into the style variable and are in the correct format. We will do this next.
 
 <details><summary>template.html</summary>
 <p>
