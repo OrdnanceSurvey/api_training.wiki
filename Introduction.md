@@ -56,19 +56,15 @@ Here's a reminder that clicking on `template.html` at the bottom of each section
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
@@ -77,9 +73,7 @@ Here's a reminder that clicking on `template.html` at the bottom of each section
 	<!-- Add main page content here -->
 	
 	<!-- End of main page content -->
-
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
+	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/main.js"></script>
