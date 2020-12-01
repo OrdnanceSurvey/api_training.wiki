@@ -64,7 +64,7 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 <body>
 
 	<!-- Add main page content here -->
-	
+	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
