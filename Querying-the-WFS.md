@@ -277,7 +277,6 @@ Because of how we have displayed the WFS data you may notice buildings disappear
         var xhr = new XMLHttpRequest();
          xhr.open('GET', url + '&resultType=hits');
          var onError = function() {
-          console.log('Not even close')
           features.removeLoadedExtent(extent);
          }
          xhr.onerror = onError;
