@@ -64,7 +64,7 @@ var config = {
 		"vts" : "https://api.os.uk/maps/vector/v1/vts/",
 		"linked": "https://api.os.uk/search/links/v1/",
 		"names" : "https://api.os.uk/search/names/v1/",
-		"places" : "https://api.ordnancesurvey.co.uk/places/v1/addresses"
+		"places" : "https://api.ordnancesurvey.co.uk/places/v1/addresses/"
 	},
 /** End of Key and URL configuration **/
 /** DO NOT EDIT THIS SECTION UNLESS YOU ARE 100% SURE OF WHAT YOU'RE DOING! **/
