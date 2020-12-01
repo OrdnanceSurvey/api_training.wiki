@@ -96,7 +96,7 @@ For our use case we are going to restrict the rendering of our features to only 
 <body>
 
 	<!-- Add main page content here -->
-	
+	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
