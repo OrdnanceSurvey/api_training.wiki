@@ -88,6 +88,9 @@ In short:
 		vts
 	],
 	```
+	
+	If you play around with the layer ordering in this section, you will notice that the order is important and the layers are drawn in sequence. So the first layer in the list ends up being the "lowest" layer on the map.
+
 7. Save your working file and reload.
 
 	You will see the data styled according to your browser's default style definition for the types of features found. In our testing this showed as blue outlines with an (almost invisible) white fill, but this may be different for you.
@@ -227,8 +230,6 @@ In short:
 9. Save the working file and reload the browser.
 
 	You will now see the VTS loading similar to the WMTS on top of the existing layers. The difference here is that the VTS data is vector data and not a flat image. As a result we can manipulate the style to suit our needs and even remove elements that we don't want or need.
-	
-	If you play around with the layer ordering in our `layers` section, you will notice that the order is important and the layers are drawn in sequence. So the first layer in the list ends up being the "lowest" layer on the map.
 
 10. We have one small item of housekeeping to carry out.
 
