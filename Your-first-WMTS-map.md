@@ -128,6 +128,8 @@ Remember, if you need to see the full **working file** up until now, just click 
 	<!-- Begin of Main Map creation scripts -->
 	<script type="text/javascript">
 		var projection = bng;
+		var extent = projection.getExtent();
+		var map;
 		var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
 		var wmtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
 		
@@ -148,7 +150,7 @@ Remember, if you need to see the full **working file** up until now, just click 
 			})
 		});
 		
-		var map = new ol.Map({
+		map = new ol.Map({
 			layers: [
 				basemap
 			],
