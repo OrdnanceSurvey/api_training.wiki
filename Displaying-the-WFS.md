@@ -1,37 +1,59 @@
-While a WFS can be used to display data in a web map it is not designed to provide large amounts of Vector data for display purposes. This part of the demo will show you how to display the WFS data and integrate it further by allowing you to query layers.
+While a WFS can be used to display data in a web map it is not designed to provide large amounts of Vector data for display purposes. This part of the demo will show you how to display the WFS data selectively and integrate it further by allowing you to query layers dynamically.
 
-1. First we need to create a loading function for the WFS, since we limit ours to 100 features per call and the loading function needs to know that we want to carry on loading more features until none are left to load.
+1. First we need to create a loading function for the WFS, since we limit ours to 100 features per call and the loading function therefore needs to know that we want to carry on loading more features until none are left to load.
 	
-	**CAUTION**: This function will continue making requests to the WFS until all features are loaded. This effectively removes the "sanity check" limit of 100 features per request.
+	**CAUTION**: This function will continue making requests to the WFS until all features are loaded. This effectively removes the "sanity check" limit of 100 features per request. If run at national scale this will attempt to download a national view. We limit this later on.
 	
 	Add the following code below the definitions at the top after `var vtsExtent`:
 	```javascript
-	var loader = function(url, features, index, count, rcount) {
-		var xhr = new XMLHttpRequest();
-		 xhr.open('GET', url + '&count=' + count + '&startIndex=' + index);
-		 var onError = function() {
-			features.removeLoadedExtent(extent);
-		 }
-		 xhr.onerror = onError;
-		 xhr.onload = function() {
-		   if (xhr.status == 200) {
-				rcount = JSON.parse(xhr.responseText).features.length;
-				features.addFeatures(features.getFormat().readFeatures(xhr.responseText));
-				if (rcount == count) {
-					loader(url, features, index+count, count, rcount);
+	var requests = new Array();
+		
+	function fetchWFS(url,features) {
+		var http = new XMLHttpRequest();
+		http.open("GET", url, true);
+		http.onreadystatechange = function() {
+			if (http.readyState == 4 && http.status == 200) {
+				var tmp_feature=features.getFormat().readFeatures(http.responseText);
+				var length=tmp_feature.length;
+				for(var cntr=0; cntr<length; cntr++) {
+					tmp_feature[cntr].id_=tmp_feature[cntr].get('TOID');
 				}
-		   } else {
-			 onError();
-		   }
-		 }
-		 xhr.send();
+				features.addFeatures(tmp_feature); 
+			}
+		};
+		http.send(null);
+	}
+    
+	var wfsLoader = function(url, features) {
+		var count = 100;
+		var xhr = new XMLHttpRequest();
+		xhr.open('GET', url + '&resultType=hits');
+		var onError = function() {
+			features.removeLoadedExtent(extent);
+		}
+		xhr.onerror = onError;
+		xhr.onload = function() {
+			if (xhr.readyState == 4 && xhr.status == 200) {
+				var hits = JSON.parse(xhr.responseText).numberMatched;
+				var index = 0;
+				while (index < hits) {
+					requests.push(new fetchWFS(url + '&count=' + count + '&startIndex=' + index,features));
+					index = index + count
+				}
+			} else {
+				onError();
+			}
+		}
+	xhr.send();
 	};
 	```
-	The loader takes into account the limits stated in our WFS documentation. This states that a maximum of 100 features are returned with each request (`rcount`) and that we can ask for a maximum of 100 features as well (`count`). Further, we can define a `startIndex` parameter on our request to give the position of the first feature of our batch of returned features (`index`).
+	There is quite a lot to unpack in this code, so let's go through it. `var requests = new Array();` becomes a sort of magic wand to enable us to make multiple requests to the WFS and ensure the features are loaded as intended in the process. It's a trick that works in this particular instance, though the loading mechanisms used have been superseded by much more efficient ones, albeit harder to understand for inexperienced programmers.
+	
+	The `var wfsLoader` function initially queries the WFS for the number of features expected for the bounding box and filters we provide (more on this later), using the `&resultType=hits` parameter. Once the response is received we create batched requests of up to 100 features (the server enforced return limit of our WFS) and "push" them onto the array we defined previously. Because an actual request instead of a value is pushed onto the array, the request is immediately actioned by our code and completed.
+	
+	Once a request from the array is returned (within the `fetchWFS` function), the results are processed. Here we process the `TOID` as a unique identifier to our feature at the actual feature level, meaning OpenLayers will automatically deduplicate our `wfsSource` as features are passed to it.
 
-	The loader therefore keeps making another call, incrementing the `index` and only stops once the returned number of rows is less than the requested number of rows - i.e. we hit the end of our list of features.
-
-	This loader is a very basic way of looping the loading and there are more efficient end effective methods available. Once again, these methods go beyond the scope of an introductory workshop though and will depend on the specific use case of an application.
+	This loader is a fairly basic way of looping the loading and there are more efficient end effective methods available. The loader is missing effective error handling, more efficient queuing of requests and clearing outstanding request if the map moves in the meantime, among other things. Once again, these methods go beyond the scope of an introductory workshop though and will depend on the specific use case of an application.
 
 2. Next we need to set up the WFS source to display the data in our map.
 
@@ -53,29 +75,26 @@ While a WFS can be used to display data in a web map it is not designed to provi
 			'&srsname=EPSG:27700' +
 			'&filter=' + encodeURI('<Filter xmlns="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">\
 				<And>\
+					<BBOX>\
+						<PropertyName>SHAPE</PropertyName>\
+						<gml:Box xmlns:gml="http://www.opengis.net/gml" srsName="EPSG:27700">\
+							<gml:coordinates decimal="." cs="," ts=",">\
+								'+extent[0]+','+extent[1]+' '+extent[2]+','+extent[3]+'\
+							</gml:coordinates>\
+						</gml:Box>\
+					</BBOX>\
 					<PropertyIsEqualTo>\
 						<PropertyName>DescriptiveGroup</PropertyName>\
 						<Literal>Building</Literal>\
 					</PropertyIsEqualTo>\
-					<BBOX>\
-						<ValueReference>Shape</ValueReference>\
-						<gml:Envelope>\
-							<gml:lowerCorner>'+extent[1]+' '+extent[0]+'</gml:lowerCorner>\
-							<gml:upperCorner>'+extent[3]+' '+extent[2]+'</gml:upperCorner>\
-						</gml:Envelope>\
-					</BBOX>\
 				</And>\
 			</Filter>');
 			var features = wfsSource;
-			wfsSource.clear();
-			var index = 0;
-			var count = 100;
-			var rcount = 0;
-			loader(url, wfsSource, index, count, rcount);
+			wfsLoader(url, wfsSource);
 		},
 		strategy: ol.loadingstrategy.bbox,
 		updateWhileInteracting: true
-	});
+	})
 	```
 
 #### Here are the explanations( - don't copy these again...):
@@ -84,7 +103,7 @@ While a WFS can be used to display data in a web map it is not designed to provi
 		dataProjection: 'EPSG:27700'
 	}),
 ```
-We use the format of GeoJSON as opposed to the native WFS. The WFS format defaults to GML and our service currently returns GML in `YX` coordinate order as opposed to `XY`. While OpenLayers can deal with this through a custom projection, for ease of use and cleanliness of the code in this demo we decided to simply use GeoJSON as output format.
+We use the format of GeoJSON as opposed to the native WFS. The WFS format defaults to GML, which many users find less desirable as it is harder to work with in a JavaScript environment.
 
 ```javascript
 	loader: function(extent, resolution, projection) {
@@ -98,30 +117,25 @@ We use the format of GeoJSON as opposed to the native WFS. The WFS format defaul
 		'&srsname=EPSG:27700' +
 		'&filter=' + encodeURI('<Filter xmlns="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">\
 			<And>\
+				<BBOX>\
+					<PropertyName>SHAPE</PropertyName>\
+					<gml:Box xmlns:gml="http://www.opengis.net/gml" srsName="EPSG:27700">\
+						<gml:coordinates decimal="." cs="," ts=",">\
+							'+extent[0]+','+extent[1]+' '+extent[2]+','+extent[3]+'\
+						</gml:coordinates>\
+					</gml:Box>\
+				</BBOX>\
 				<PropertyIsEqualTo>\
 					<PropertyName>DescriptiveGroup</PropertyName>\
 					<Literal>Building</Literal>\
 				</PropertyIsEqualTo>\
-				<BBOX>\
-					<ValueReference>Shape</ValueReference>\
-					<gml:Envelope>\
-						<gml:lowerCorner>'+extent[1]+' '+extent[0]+'</gml:lowerCorner>\
-						<gml:upperCorner>'+extent[3]+' '+extent[2]+'</gml:upperCorner>\
-					</gml:Envelope>\
-				</BBOX>\
 			</And>\
 		</Filter>');
 		var features = wfsSource;
-		wfsSource.clear();
-		var index = 0;
-		var count = 100;
-		var rcount = 0;
-		loader(url, wfsSource, index, count, rcount);
+		wfsLoader(url, wfsSource);
 	},
 ```
 Most of this section defines the URL we want our loader to use. As before, these parameters can also be loaded by processing the service information. An example of this can be found in our [OS Data Hub Demo](https://github.com/OrdnanceSurvey/OS-Data-Hub-API-Demos) GitHub repository.
-
-The loader is also instructed to clear the layer on each redraw, as otherwise we would load the same features over and over with each request.
 
 Notably for us we have to define `outputFormat=GEOJSON` due to the format our source is expecting and `typeNames=Topography_TopographicArea`, since this defines the returned features.
 
@@ -158,7 +172,7 @@ Both of these statements ensure we only try to load the Bounding Box (view exten
 
 	`style` defines the style for all features in the layer. While we can use more intelligent styling, since we have requested a particular feature (`Buildings`) we only need to define a simple style for these. In this case we are opting for a blue translucent background (`rgba(0,255,255,0.2)` - 0.2 defines the opacity of the colour) and a solid red outline.
 
-	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at inefficient scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes.
+	`minResolution` and `maxResolution` ensure we don't ask for the layer to be loaded at inefficient scales. Since the layer resolution (of the underlying WMTS) finishes at 0.109375 we define this as the minimum (inclusive) and since OS MasterMap Topography Layer data doesn't appear until a resolution of 0.4375 we define the maximum as 0.875 (exclusive). This is a perfect example why defining resolutions explicitly during development is a good idea for reference purposes. If we wanted a "cleaner" look and feel we could get the resolution values based on zoom levels instead. Try it if you like, this goes beyond the scope of the basic introduction though.
 
 4. Finally we need to make sure our `var map` section now looks like this:
 
