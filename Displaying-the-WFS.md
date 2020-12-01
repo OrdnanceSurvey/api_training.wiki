@@ -211,7 +211,7 @@ You will now see the VTS layers appear for all reasonable OpenData zoom levels a
 <body>
 
 	<!-- Add main page content here -->
-	
+	<div id="map" class="map"></div>
 	<!-- End of main page content -->
 	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
