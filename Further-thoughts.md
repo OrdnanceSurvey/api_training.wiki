@@ -3,6 +3,8 @@ There are a number of possible ways to achieve this. You could try using a "near
 
 You can also integrate the OS Names API. Using this you could create a gazetteer search for users to center the map on their location of choice, or use it to find postcodes, transport hubs or many other things in the vicinity of a given location.
 
+Take a look at the `places_integration.html` example for some ideas on how this could be done. How about combining the workshop output with the lookups in `places_integration.html`?
+
 **Happy experimenting and exploring**
 
 Finally - The code style we have used for this workshop is very basic for ease of understanding. A much more robust and modern approach can be found in our [OS API Examples](https://labs.os.uk/public/os-data-hub-examples/) and our [OS Data Hub API Demos GitHub Repo](https://github.com/OrdnanceSurvey/OS-Data-Hub-API-Demos/). These include examples of how to use other mapping libraries as well.
