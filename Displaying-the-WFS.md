@@ -270,7 +270,6 @@ You will now see the VTS layers appear for all reasonable OpenData zoom levels a
         var xhr = new XMLHttpRequest();
          xhr.open('GET', url + '&resultType=hits');
          var onError = function() {
-          console.log('Not even close')
           features.removeLoadedExtent(extent);
          }
          xhr.onerror = onError;
