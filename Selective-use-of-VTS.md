@@ -157,7 +157,7 @@ For our use case we are going to restrict the rendering of our features to only 
 		});
 		
 		var vts = new ol.layer.VectorTile({
-			maxResolution: 3584,
+			maxResolution: 448,
 			minResolution: 1.75,
 			source: vtsSource
 		});
