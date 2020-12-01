@@ -1,6 +1,6 @@
-We are now going to add a non-OS data source to our Map. We will be using an Environment Agency Flood Risk Layer. This Layer is intended as a visual representation only and EA have advised that this layer is not suitable for flood risk planning. For us, the layer represents a data source with little configuration required.
+We are now going to add a non-OS data source to our Map. We will be using an Environment Agency Flood Risk Layer. This Layer is intended as a visual representation only and EA have advised that this layer is not suitable for flood risk planning without further consultation. For us, the layer represents a data source with little additional configuration required.
 
-The data layer in question is a WMS (Web Mapping Service), as opposed to our own WMTS (Web Map Tile Service). So first we need to define a new source in our mapping code.
+The data layer in question is a WMS (Web Mapping Service), as opposed to our own WMTS (Web Map Tile Service). First we need to define a new source in our mapping code.
 
 1. Before our `var basemap` section copy and paste the following code:
 
@@ -34,9 +34,9 @@ The data layer in question is a WMS (Web Mapping Service), as opposed to our own
 
 4. Save your working file again and refresh it in the browser. You should see a red tinted layer overlaying our basemap.
 
-	Due to the nature of the WMS service standards we can't style this data any further. Unfortunately this means the buildings are now not particularly clear as the colour scheme clashes with ours.
+	Due to the nature of the WMS service standards we can't style this data any further. Unfortunately this means the buildings are now not particularly clear as the colour scheme clashes with our standard one. So either we'll see the buildings clearly and not the flood risk data, or we see the flood risk data without the buildings standing out.
 	
-	Thankfully our new VTS (Vector Tile Service) will be able to save the day - and do so efficiently.
+	Thankfully our Vector Tile Service (VTS) will be able to save the day - and do so fairly efficiently.
 
 <details><summary>template.html</summary>
 <p>
