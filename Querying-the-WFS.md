@@ -56,7 +56,7 @@ As an additional bonus we are going to query the data now. We are going to use a
 	```
 	This creates the html elements we need to display the information.
 
-3. Next, immediately below the `var map` section of our script add the following snippets one after another. We will again explain them as we go along:
+3. Next, immediately below the `map = new ol.Map({ ... })` section of our script add the following snippets one after another. We will again explain them as we go along:
 
 	*
 		```javascript
@@ -94,7 +94,7 @@ As an additional bonus we are going to query the data now. We are going to use a
 		```
 		Since a WMS (the DEFRA layer in this case) doesn't carry feature information in the data response, but the information can be requested from the server, we need to register a click on the map layer and collect the coordinates.
 
-		We could use these coordinates for a variety of operations. See the further thoughts section below for a few ideas. For now we are simply displaying them at the top of our information box.
+		We could use these coordinates for a variety of operations. See the further thoughts section for a few ideas. For now we are simply displaying them at the top of our information box and use them to call the `wmsSelected` function.
 
 	*
 		```javascript
@@ -112,7 +112,7 @@ As an additional bonus we are going to query the data now. We are going to use a
 		```
 		The `wmsSelected` function is called by our "click event capture" code we just explained. This sends a request to the WMS service for information about the specific point we clicked.
 
-		From a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. While this is not ideal for visual purposes, many WMS services return their results in this way and integrating the response more "nicely" requires significant code.
+		From a styling perspective the response is returned as html and the easiest way of including it is as an `<iframe>`. While this is not ideal for visual purposes, many WMS services return their results in this way and integrating the response more "nicely" requires significant code outside of the scope of this workshop.
 
 	*
 		```javascript
@@ -141,12 +141,13 @@ As an additional bonus we are going to query the data now. We are going to use a
 			}
 		};
 		```
-		The feature selection function `featureSelected` seems big, but in reality it only makes sure the feature information we already have is nicely rendered into a table structure. Thankfully we don't need to deal with overlapping features in this particular layer of the WFS, but this could be worked into the function via a loop of all selected features.
+		The feature selection function `featureSelected` seems big, but in reality it only makes sure the feature information we already have is nicely rendered into a table structure. Thankfully we don't need to deal with overlapping features in this particular layer of the WFS, but this could be worked into the function via a loop of all selected features. Note - we're only displaying "string" type attributes. There are more attributes available. Have a play to see if you can show them if you have time.
 
 	*
 		```javascript
 		function closeModal() {
 			select.getFeatures().clear();
+			wfsinfo.innerHTML = '';
 			document.getElementById('info').classList.add('hidden');
 		};
 		```
@@ -539,6 +540,7 @@ Because of how we have displayed the WFS data you may notice buildings disappear
 		
 		function closeModal() {
 			select.getFeatures().clear();
+			wfsinfo.innerHTML = '';
 			document.getElementById('info').classList.add('hidden');
 		};
 	</script>
