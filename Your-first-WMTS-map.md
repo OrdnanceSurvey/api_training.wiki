@@ -97,30 +97,24 @@ Remember, if you need to see the full **working file** up until now, just click 
 	<meta charset="utf-8">
 
 	<title>Template Title</title>
-	<meta name="description" content="Template Description">
-	<meta name="author" content="Template Author">
+	<meta name="description" content="Template Description" />
+	<meta name="author" content="Template Author" />
 
 	<link rel="stylesheet" href="common/styles/ol.css" />
-	<link rel="stylesheet" href="common/main.css">
+	<link rel="stylesheet" href="common/main.css" />
 	
 	<style type="text/css">
 		
 	</style>
-
-	<script type="text/javascript">
-		
-	</script>
   
 </head>
 
 <body>
 
 	<!-- Add main page content here -->
-	<div id="map" class="map"></div>
+	
 	<!-- End of main page content -->
-
-	<script type="text/javascript" src="common/lib/jquery-3.4.1.min.js"></script>
-	<script type="text/javascript" src="common/lib/jquery-ui.min.js"></script>
+	
 	<script type="text/javascript" src="common/lib/ol.js"></script> <!-- OL 5.3.0 -->
 	<script type="text/javascript" src="common/lib/proj4.js"></script>
 	<script type="text/javascript" src="common/main.js"></script>
@@ -132,8 +126,8 @@ Remember, if you need to see the full **working file** up until now, just click 
 		var map;
 		var wmtsResolutions = [896,448,224,112,56,28,14,7,3.5,1.75,0.875,0.4375,0.21875,0.109375];
 		var wmtsMatrixIds = [0,1,2,3,4,5,6,7,8,9,10,11,12,13];
-		
-		var basemap = new ol.layer.Tile({
+    
+    var basemap = new ol.layer.Tile({
 			source: new ol.source.WMTS({
 				attributions: '&copy; <a href="http://www.ordnancesurvey.co.uk/">Ordnance Survey</a>',
 				url: config.urls.wmts+'?key='+config.keys.datahub,
