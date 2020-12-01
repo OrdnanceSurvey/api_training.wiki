@@ -134,11 +134,11 @@ Let's start by setting up a basic web map using the OS Data Hub WMTS service.
 	```	
 	This on its own will do nothing visible to our map, as we have not told OpenLayers to create a map yet.
 
-3. To initiate OpenLayers we need to add a few things in between the `<script>` tags marked by `<!-- Begin/End of Main Map creation scripts -->`.
+3. To initiate OpenLayers we need to add a few things in between the `<script>   </script>` tags marked by `<!-- Begin/End of Main Map creation scripts -->`.
 
 	The following code snippets have to be added one after another, but we will explain them along the way.
 
-	First copy and paste this directly after the `<script>` tag towards the bottom of the working file.
+	First copy and paste this directly between the `<script>   </script>` tags towards the bottom of the working file.
 	```javascript
 	var projection = bng;
 	var extent = projection.getExtent();
